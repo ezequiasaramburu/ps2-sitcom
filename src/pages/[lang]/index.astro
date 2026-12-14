@@ -95,6 +95,7 @@ const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq_${i}_q` as keyof typeof t],
       <div class="panel price-box">
         <p class="price">{PRICE}</p>
         <p class="note">{t.price_once}</p>
+        <p id="checkout-error" role="alert" hidden>{t.checkout_error}</p>
         <BuyButton lang={lang} class="btn btn-primary btn-lg btn-block" />
         <p class="note">{t.hero_note}</p>
         <p class="note">{t.price_owner} <a href={`/${lang}/guide`}>{t.price_owner_link}</a></p>
@@ -130,4 +131,7 @@ const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq_${i}_q` as keyof typeof t],
   };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) set(true);
   b.addEventListener('click', () => set(!v.paused));
+
+  // /api/checkout redirects here with ?checkout=error when Stripe fails.
+  if (new URLSearchParams(location.search).get('checkout') === 'error') document.getElementById('checkout-error')!.hidden = false;
 </script>
