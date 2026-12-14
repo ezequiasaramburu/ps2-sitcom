@@ -7,7 +7,6 @@ intro: "Alles, was du brauchst, um KI-Sitcoms im PS2-Stil zu machen: das Format 
 
 Das sind kurze Comedy-Videos, die wie eine Zwischensequenz aus einem PlayStation-2-Spiel von 2003 aussehen. Low-Poly-Figuren mit sichtbaren Flächen, verschwommene Texturen, dieselbe Besetzung in jedem Video, ein paar kurze Sätze und große gelbe Untertitel. Es gibt keine Schauspieler und keine Kamera: Jedes Bild ist mit KI gemacht.
 
-Der Account, der dieses Format groß gemacht hat, ist [@3ddamien.off](https://www.instagram.com/3ddamien.off/). Er hat über 220K Follower auf Instagram, eines seiner Videos hat über 740K Likes, und er verkauft seine Methode für 69,99 $.
 
 Der Witz ist immer derselbe. Die Männer geben sich bei ihrem Unsinn gegenseitig recht, als wäre es Weisheit, und die Frau ist die Einzige mit Logik. Nach ein paar Folgen kennen die Leute die Figuren und kommen für die nächste zurück.
 
@@ -15,7 +14,7 @@ Der Witz ist immer derselbe. Die Männer geben sich bei ihrem Unsinn gegenseitig
 
 Entpacke den Skill (Download oben auf dieser Seite) und lege den Ordner `ps2-sitcom` in deinen Claude-Skills-Ordner (`~/.claude/skills` auf dem Mac).
 
-Verbinde einen KI-Medien-Connector mit **Nano Banana 2** für Bilder und **Seedance 2.5** für Video. Arcads und Higgsfield haben beide. Für die Finishing-Skripte brauchst du `ffmpeg` und `faster-whisper` auf deinem Computer, und der Skill erklärt Claude, wie man sie installiert.
+Verbinde einen KI-Medien-Connector mit **Nano Banana 2** für Bilder und **Seedance 2.5** für Video. Arcads und Higgsfield haben beide. Zum Fertigstellen der Videos brauchst du nur deinen Browser: Das Finish-Tool ist im Mitgliederbereich.
 
 Sag Claude dann etwas wie *"make a PS2 sitcom episode where he buys a boat and they live in Arizona"*, und er führt dich durch jeden Schritt unten.
 
@@ -103,12 +102,14 @@ Ehrlich gesagt ist ein Video zu bekommen der leichte Teil. Deinen eigenen Stil z
 
 ## 07 · Es wie ein echtes Spiel wirken lassen
 
-Der Kurs enthält ein Skript, das die zwei Clips verbindet, das Video auf alte Konsolenauflösung herunter- und wieder hochrechnet, damit die Kanten pixelig werden, und es 1,5x beschleunigt, weil das Modell lange Pausen lässt, mit den Stimmen in normaler Tonhöhe. Ein zweites Skript brennt die gelben Untertitel ein.
+Das Finish-Tool erledigt den letzten Schritt mit einem Klick für dich. Es verbindet die Clips, schneidet die Abblende am Ende jedes Clips weg, rechnet das Video auf alte Konsolenauflösung herunter und wieder hoch, damit die Kanten pixelig werden, und beschleunigt es 1,5x, weil das Modell lange Pausen lässt, mit den Stimmen in normaler Tonhöhe. Dann fügt es die gelben Untertitel hinzu.
 
-```text
-bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4
-bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episodes/<slug>/final.mp4
-```
+1. **Öffne das [Finish-Tool](/de/finish).** Es ist im Mitgliederbereich, neben den Downloads.
+2. **Füge deine Clips hinzu.** Nenne sie clip1, clip2…, damit sie in der richtigen Reihenfolge verbunden werden.
+3. **Füge die Video-Prompts ein.** Das Tool holt sich daraus den Dialog für die Untertitel.
+4. **Klicken und herunterladen.** Kommt ein Untertitel zu früh oder zu spät, ändere seine Zeit und erstelle das Video neu.
+
+Alles passiert in deinem Browser, deine Videos werden also nie hochgeladen. Wenn du den Skill in Claude Code nutzt, kann Claude diesen Schritt auch für dich erledigen.
 
 <video class="guide-video" src="/demo/episode-2.mp4" poster="/demo/episode-2.jpg" controls playsinline preload="none"></video>
 

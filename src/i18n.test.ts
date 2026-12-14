@@ -10,6 +10,7 @@ test('every language has every UI and landing key, none empty', () => {
     for (const l of LANGS) {
       assert.deepEqual(Object.keys(dict[l]).sort(), keys, l);
       for (const [k, v] of Object.entries(dict[l])) assert.ok(String(v).trim(), `${l}.${k} is empty`);
+      if (dict === UI) assert.equal(UI[l].g_restore_manual.split('{email}').length, 2, `${l}.g_restore_manual needs one {email}`);
     }
   }
 });

@@ -7,7 +7,6 @@ intro: "Tudo o que você precisa para criar sitcoms com IA no estilo PS2, o form
 
 São vídeos curtos de comédia que parecem uma cutscene de um jogo de PlayStation 2 de 2003. Personagens low-poly com faces visíveis, texturas borradas, o mesmo elenco em todo vídeo, poucas falas curtas e grandes legendas amarelas. Não há atores nem câmera: cada quadro é feito com IA.
 
-A conta que fez esse formato explodir é [@3ddamien.off](https://www.instagram.com/3ddamien.off/). Ele tem mais de 220 mil seguidores no Instagram, um dos vídeos dele passa de 740 mil curtidas e ele vende o método por US$ 69,99.
 
 A piada é sempre a mesma. Os homens concordam com as bobagens um do outro como se fosse sabedoria, e a mulher é a única que usa a lógica. Depois de alguns episódios o público conhece os personagens e volta para o próximo.
 
@@ -15,7 +14,7 @@ A piada é sempre a mesma. Os homens concordam com as bobagens um do outro como 
 
 Descompacte a skill (baixe no topo desta página) e coloque a pasta `ps2-sitcom` dentro da sua pasta de skills do Claude (`~/.claude/skills` no Mac).
 
-Conecte um conector de mídia com IA que tenha **Nano Banana 2** para imagens e **Seedance 2.5** para vídeo. Arcads e Higgsfield têm os dois. Para os scripts de finalização você precisa de `ffmpeg` e `faster-whisper` no computador, e a skill explica ao Claude como instalá-los.
+Conecte um conector de mídia com IA que tenha **Nano Banana 2** para imagens e **Seedance 2.5** para vídeo. Arcads e Higgsfield têm os dois. Para finalizar os vídeos você só precisa do navegador: a ferramenta de finalização está na área de membros.
 
 Depois diga ao Claude algo como *"make a PS2 sitcom episode where he buys a boat and they live in Arizona"* e ele te guia por cada passo abaixo.
 
@@ -103,12 +102,14 @@ Sendo sincero, gerar um vídeo é a parte fácil. Encontrar seu próprio estilo 
 
 ## 07 · Faça parecer um jogo de verdade
 
-O curso tem um script que junta os dois clipes, reduz o vídeo para a resolução de um console antigo e aumenta de novo para as bordas ficarem serrilhadas, e acelera 1,5x porque o modelo deixa pausas longas, com as vozes no tom normal. Um segundo script grava as legendas amarelas.
+A ferramenta de finalização faz o último passo por você com um clique. Ela une os clipes, corta o fade para preto no fim de cada um, baixa o vídeo para a resolução de um console antigo e sobe de novo para as bordas ficarem serrilhadas, e acelera 1,5x porque o modelo deixa pausas longas, com as vozes no tom normal. Depois ela adiciona as legendas amarelas.
 
-```text
-bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4
-bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episodes/<slug>/final.mp4
-```
+1. **Abra a [ferramenta de finalização](/pt/finish).** Ela fica na área de membros, ao lado dos downloads.
+2. **Adicione seus clipes.** Chame-os de clip1, clip2… para serem unidos na ordem certa.
+3. **Cole os prompts de vídeo.** A ferramenta tira deles os diálogos para as legendas.
+4. **Clique e baixe.** Se uma legenda entra cedo ou tarde demais, mude o tempo dela e crie de novo.
+
+Tudo acontece no seu navegador, então seus vídeos nunca são enviados. Se você usa a skill no Claude Code, o Claude também pode fazer este passo por você.
 
 <video class="guide-video" src="/demo/episode-2.mp4" poster="/demo/episode-2.jpg" controls playsinline preload="none"></video>
 

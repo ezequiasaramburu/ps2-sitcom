@@ -7,7 +7,6 @@ intro: "Everything you need to make PS2 style AI sitcoms, the faceless format wi
 
 These are short comedy videos that look like a cutscene from a 2003 PlayStation 2 game. Low-poly characters with visible facets, blurry textures, the same cast in every video, a few short lines of dialogue and big yellow subtitles. There are no actors and no camera: every frame is made with AI.
 
-The account that made this format blow up is [@3ddamien.off](https://www.instagram.com/3ddamien.off/). He has over 220K followers on Instagram, one of his videos has over 740K likes, and he sells his method for $69.99.
 
 The joke is always the same. The men agree with each other's nonsense like it's wisdom, and the woman is the only one using logic. People know the characters after a few episodes and come back for the next one.
 
@@ -15,7 +14,7 @@ The joke is always the same. The men agree with each other's nonsense like it's 
 
 Unzip the skill (download it at the top of this page) and put the `ps2-sitcom` folder inside your Claude skills folder (`~/.claude/skills` on a Mac).
 
-Connect an AI media connector that has **Nano Banana 2** for images and **Seedance 2.5** for video. Both Arcads and Higgsfield have them. For the finishing scripts you need `ffmpeg` and `faster-whisper` on your computer, and the skill tells Claude how to install them.
+Connect an AI media connector that has **Nano Banana 2** for images and **Seedance 2.5** for video. Both Arcads and Higgsfield have them. To finish the videos you only need your browser: the finish tool is in the members area.
 
 Then tell Claude something like *"make a PS2 sitcom episode where he buys a boat and they live in Arizona"* and it walks you through every step below.
 
@@ -103,12 +102,14 @@ To be honest, getting a video out is the easy part. Getting your own style and k
 
 ## 07 · Make it feel like a real game
 
-The course includes one script that joins the two clips, drops the video to old console resolution and back up so the edges get jagged, and speeds it up 1.5x because the model leaves long pauses, with the voices at their normal pitch. A second script burns in the yellow subtitles.
+The finish tool does the last step for you in one click. It joins the clips, cuts the fade to black at the end of each one, drops the video to old console resolution and back up so the edges get jagged, and speeds it up 1.5x because the model leaves long pauses, with the voices at their normal pitch. Then it adds the yellow subtitles.
 
-```text
-bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4
-bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episodes/<slug>/final.mp4
-```
+1. **Open the [finish tool](/en/finish).** It is in the members area, next to the downloads.
+2. **Add your clips.** Name them clip1, clip2… so they are joined in the right order.
+3. **Paste the video prompts.** The tool takes the dialogue out of them for the subtitles.
+4. **Click and download.** If a subtitle comes in too early or too late, change its time and make it again.
+
+Everything happens in your browser, so your videos are never uploaded. If you use the skill in Claude Code, Claude can also do this step for you.
 
 <video class="guide-video" src="/demo/episode-2.mp4" poster="/demo/episode-2.jpg" controls playsinline preload="none"></video>
 

@@ -1,4 +1,4 @@
-import { UI, type Lang } from '../i18n.ts';
+import { UI, CONTACT, type Lang } from '../i18n.ts';
 
 // HTML email in the landing page style. Email clients only support tables + inline styles,
 // so this mirrors the page (dark fog, HUD panel, yellow button, "Mm." subtitle) without CSS classes or web fonts.
@@ -21,7 +21,7 @@ export function buildEmail(kind: Kind, lang: Lang, link: string, site: string): 
     note: t[`${kind}_note`].replace('{guide}', guide),
   };
 
-  const text = `${c.title}\n\n${c.body}\n\n${c.button}: ${link}\n\n${c.note}\n\n${t.footer}`;
+  const text = `${c.title}\n\n${c.body}\n\n${c.button}: ${link}\n\n${c.note}\n\n${CONTACT}\n${t.footer}`;
 
   const html = `<!doctype html>
 <html lang="${lang}">
@@ -49,7 +49,7 @@ export function buildEmail(kind: Kind, lang: Lang, link: string, site: string): 
       <p style="margin:0;font:bold 26px/1.2 ${FONT};color:#ffe100;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;">Mm.</p>
     </td></tr>
     <tr><td align="center" style="padding-top:16px;">
-      <p style="margin:0;font:12px/1.6 ${FONT};color:#7083b3;">© 2026 PS2 Sitcom Course · <a href="${esc(site)}/${lang}/" style="color:#7083b3;">${esc(site.replace(/^https?:\/\//, ''))}</a><br>${esc(t.footer)}</p>
+      <p style="margin:0;font:12px/1.6 ${FONT};color:#7083b3;">© 2026 PS2 Sitcom Course · <a href="${esc(site)}/${lang}/" style="color:#7083b3;">${esc(site.replace(/^https?:\/\//, ''))}</a> · <a href="mailto:${CONTACT}" style="color:#7083b3;">${CONTACT}</a><br>${esc(t.footer)}</p>
     </td></tr>
   </table>
 </td></tr>

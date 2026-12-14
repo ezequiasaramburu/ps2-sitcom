@@ -6,6 +6,7 @@ export default defineConfig({
   output: 'static', // pages are static unless they set `prerender = false`
   adapter: vercel({ includeFiles: ['./private/cast.jpg', './private/sheet.jpg', './private/set-office.jpg', './private/set-kitchen.jpg', './private/ps2-sitcom-skill.zip', './private/ps2-sitcom-prompt-library.md'] }),
   markdown: { syntaxHighlight: false },
+  vite: { optimizeDeps: { exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util'] } }, // ffmpeg.wasm spawns its own worker; pre-bundling breaks it in dev
   env: {
     schema: {
       SITE_URL: envField.string({ context: 'server', access: 'public', url: true }),

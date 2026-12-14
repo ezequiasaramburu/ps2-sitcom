@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BuyButton from '../../components/BuyButton.astro';
-import { UI, isLang } from '../../i18n';
+import { UI, CONTACT, isLang } from '../../i18n';
 import { hasAccess, canEmail } from '../../lib/access';
 
 // Rendered on the server for every request: the tutorial only leaves the server when the access cookie is valid.
@@ -37,6 +37,7 @@ const chapters = unlocked ? guide.getHeadings().filter((h) => h.depth === 2) : [
         <div class="downloads" aria-label={t.g_downloads}>
           <a class="btn btn-primary btn-sm" href="/api/file/ps2-sitcom-skill.zip" download>↓ {t.g_dl_skill}</a>
           <a class="btn btn-ghost btn-sm" href="/api/file/ps2-sitcom-prompt-library.md" download>↓ {t.g_dl_prompts}</a>
+          <a class="btn btn-ghost btn-sm" href={`/${lang}/finish`}>▶ {t.g_dl_finish}</a>
         </div>
         <div style="margin-top: var(--s16)"><Content /></div>
       </article>
@@ -55,7 +56,7 @@ const chapters = unlocked ? guide.getHeadings().filter((h) => h.depth === 2) : [
         <hr class="divider" />
         <h2 style="font-size: 1.25rem">{t.g_restore_title}</h2>
         {!canEmail ? (
-          <p class="muted">{t.g_restore_manual}</p>
+          <p class="muted">{t.g_restore_manual.split('{email}')[0]}<a href={`mailto:${CONTACT}`}>{CONTACT}</a>{t.g_restore_manual.split('{email}')[1]}</p>
         ) : q.has('sent') ? (
           <p role="status">{t.g_sent}</p>
         ) : (

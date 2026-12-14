@@ -7,7 +7,6 @@ intro: "Alles wat je nodig hebt om AI-sitcoms in PS2-stijl te maken, het format 
 
 Dit zijn korte comedyvideo's die eruitzien als een cutscene uit een PlayStation 2-game van 2003. Low-poly personages met zichtbare vlakken, wazige texturen, dezelfde cast in elke video, een paar korte zinnen en grote gele ondertitels. Er zijn geen acteurs en geen camera: elk frame is gemaakt met AI.
 
-Het account dat dit format groot maakte is [@3ddamien.off](https://www.instagram.com/3ddamien.off/). Hij heeft meer dan 220K volgers op Instagram, een van zijn video's heeft meer dan 740K likes en hij verkoopt zijn methode voor $69,99.
 
 De grap is altijd dezelfde. De mannen geven elkaar gelijk in hun onzin alsof het wijsheid is, en de vrouw is de enige die logisch nadenkt. Na een paar afleveringen kennen mensen de personages en komen ze terug voor de volgende.
 
@@ -15,7 +14,7 @@ De grap is altijd dezelfde. De mannen geven elkaar gelijk in hun onzin alsof het
 
 Pak de skill uit (download hem bovenaan deze pagina) en zet de map `ps2-sitcom` in je Claude-skillsmap (`~/.claude/skills` op een Mac).
 
-Koppel een AI-mediaconnector met **Nano Banana 2** voor beelden en **Seedance 2.5** voor video. Arcads en Higgsfield hebben ze allebei. Voor de afwerkingsscripts heb je `ffmpeg` en `faster-whisper` op je computer nodig, en de skill vertelt Claude hoe je ze installeert.
+Koppel een AI-mediaconnector met **Nano Banana 2** voor beelden en **Seedance 2.5** voor video. Arcads en Higgsfield hebben ze allebei. Om de video’s af te werken heb je alleen je browser nodig: de afwerktool staat in het ledengedeelte.
 
 Zeg dan tegen Claude iets als *"make a PS2 sitcom episode where he buys a boat and they live in Arizona"* en hij leidt je door elke stap hieronder.
 
@@ -103,12 +102,14 @@ Eerlijk gezegd is een video eruit krijgen het makkelijke deel. Je eigen stijl vi
 
 ## 07 · Laat het voelen als een echte game
 
-De cursus bevat een script dat de twee clips samenvoegt, de video naar de resolutie van een oude console verlaagt en weer opschaalt zodat de randen hoekig worden, en hem 1,5x versnelt omdat het model lange pauzes laat, met de stemmen op normale toonhoogte. Een tweede script brandt de gele ondertitels in.
+De afwerktool doet de laatste stap voor je met één klik. Hij voegt de clips samen, knipt de fade naar zwart aan het einde van elke clip weg, zet de video terug naar de resolutie van een oude console en weer omhoog zodat de randen kartelig worden, en versnelt hem 1,5x omdat het model lange pauzes laat, met de stemmen op hun normale toonhoogte. Daarna voegt hij de gele ondertitels toe.
 
-```text
-bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4
-bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episodes/<slug>/final.mp4
-```
+1. **Open de [afwerktool](/nl/finish).** Hij staat in het ledengedeelte, naast de downloads.
+2. **Voeg je clips toe.** Noem ze clip1, clip2… zodat ze in de juiste volgorde worden samengevoegd.
+3. **Plak de videoprompts.** De tool haalt er de dialoog voor de ondertitels uit.
+4. **Klik en download.** Komt een ondertitel te vroeg of te laat, pas dan de tijd aan en maak hem opnieuw.
+
+Alles gebeurt in je browser, dus je video’s worden nooit geüpload. Gebruik je de skill in Claude Code, dan kan Claude deze stap ook voor je doen.
 
 <video class="guide-video" src="/demo/episode-2.mp4" poster="/demo/episode-2.jpg" controls playsinline preload="none"></video>
 

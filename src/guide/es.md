@@ -7,7 +7,6 @@ intro: "Todo lo que necesitas para crear sitcoms con IA estilo PS2, el formato s
 
 Son vídeos cortos de comedia que parecen una cinemática de un juego de PlayStation 2 de 2003. Personajes low-poly con caras visibles, texturas borrosas, el mismo elenco en cada vídeo, unas pocas frases cortas y grandes subtítulos amarillos. No hay actores ni cámara: cada fotograma está hecho con IA.
 
-La cuenta que hizo explotar este formato es [@3ddamien.off](https://www.instagram.com/3ddamien.off/). Tiene más de 220K seguidores en Instagram, uno de sus vídeos supera los 740K likes y vende su método por 69,99 $.
 
 El chiste es siempre el mismo. Los hombres se dan la razón en sus tonterías como si fueran sabiduría, y la mujer es la única que usa la lógica. El público conoce a los personajes tras unos pocos episodios y vuelve a por el siguiente.
 
@@ -15,7 +14,7 @@ El chiste es siempre el mismo. Los hombres se dan la razón en sus tonterías co
 
 Descomprime la skill (descárgala arriba en esta página) y coloca la carpeta `ps2-sitcom` dentro de tu carpeta de skills de Claude (`~/.claude/skills` en Mac).
 
-Conecta un conector de medios con IA que tenga **Nano Banana 2** para imágenes y **Seedance 2.5** para vídeo. Arcads e Higgsfield tienen ambos. Para los scripts de acabado necesitas `ffmpeg` y `faster-whisper` en tu ordenador, y la skill le explica a Claude cómo instalarlos.
+Conecta un conector de medios con IA que tenga **Nano Banana 2** para imágenes y **Seedance 2.5** para vídeo. Arcads e Higgsfield tienen ambos. Para terminar los vídeos solo necesitas tu navegador: la herramienta de acabado está en el área de miembros.
 
 Después dile a Claude algo como *"make a PS2 sitcom episode where he buys a boat and they live in Arizona"* y te guiará por cada paso de abajo.
 
@@ -103,12 +102,14 @@ Para ser sincero, sacar un vídeo es la parte fácil. Encontrar tu propio estilo
 
 ## 07 · Haz que parezca un juego de verdad
 
-El curso incluye un script que une los dos clips, baja el vídeo a la resolución de una consola antigua y lo vuelve a subir para que los bordes queden dentados, y lo acelera 1,5x porque el modelo deja pausas largas, con las voces en su tono normal. Un segundo script quema los subtítulos amarillos.
+La herramienta de acabado hace el último paso por ti con un clic. Une los clips, corta el fundido a negro del final de cada uno, baja el vídeo a la resolución de una consola antigua y lo vuelve a subir para que los bordes queden dentados, y lo acelera 1,5x porque el modelo deja pausas largas, con las voces en su tono normal. Después añade los subtítulos amarillos.
 
-```text
-bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4
-bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episodes/<slug>/final.mp4
-```
+1. **Abre la [herramienta de acabado](/es/finish).** Está en el área de miembros, junto a las descargas.
+2. **Añade tus clips.** Llámalos clip1, clip2… para que se unan en el orden correcto.
+3. **Pega los prompts de vídeo.** La herramienta saca de ellos los diálogos para los subtítulos.
+4. **Haz clic y descarga.** Si un subtítulo entra demasiado pronto o tarde, cambia su tiempo y vuelve a crearlo.
+
+Todo pasa en tu navegador, así que tus vídeos nunca se suben. Si usas la skill en Claude Code, Claude también puede hacer este paso por ti.
 
 <video class="guide-video" src="/demo/episode-2.mp4" poster="/demo/episode-2.jpg" controls playsinline preload="none"></video>
 

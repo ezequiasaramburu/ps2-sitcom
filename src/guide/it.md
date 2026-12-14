@@ -7,7 +7,6 @@ intro: "Tutto ciò che serve per creare sitcom con l’IA in stile PS2, il forma
 
 Sono brevi video comici che sembrano una cutscene di un gioco PlayStation 2 del 2003. Personaggi low-poly con le sfaccettature visibili, texture sfocate, lo stesso cast in ogni video, poche battute brevi e grandi sottotitoli gialli. Niente attori, niente telecamera: ogni fotogramma è fatto con l’IA.
 
-L’account che ha fatto esplodere questo formato è [@3ddamien.off](https://www.instagram.com/3ddamien.off/). Ha oltre 220K follower su Instagram, uno dei suoi video supera i 740K like e vende il suo metodo a 69,99 $.
 
 La battuta è sempre la stessa. Gli uomini si danno ragione sulle loro assurdità come se fossero saggezza, e la donna è l’unica che usa la logica. Dopo pochi episodi il pubblico conosce i personaggi e torna per il successivo.
 
@@ -15,7 +14,7 @@ La battuta è sempre la stessa. Gli uomini si danno ragione sulle loro assurdit�
 
 Decomprimi la skill (scaricala in cima a questa pagina) e metti la cartella `ps2-sitcom` nella cartella delle skill di Claude (`~/.claude/skills` su Mac).
 
-Collega un connettore media IA che abbia **Nano Banana 2** per le immagini e **Seedance 2.5** per i video. Arcads e Higgsfield li hanno entrambi. Per gli script di rifinitura ti servono `ffmpeg` e `faster-whisper` sul computer, e la skill spiega a Claude come installarli.
+Collega un connettore media IA che abbia **Nano Banana 2** per le immagini e **Seedance 2.5** per i video. Arcads e Higgsfield li hanno entrambi. Per rifinire i video ti basta il browser: lo strumento di rifinitura è nell’area membri.
 
 Poi di’ a Claude qualcosa come *"make a PS2 sitcom episode where he buys a boat and they live in Arizona"* e ti guiderà in ogni passo qui sotto.
 
@@ -103,12 +102,14 @@ A dire il vero, far uscire un video è la parte facile. Trovare il tuo stile e m
 
 ## 07 · Fallo sembrare un vero videogioco
 
-Il corso include uno script che unisce le due clip, abbassa il video alla risoluzione di una vecchia console e lo riporta su così i bordi diventano seghettati, e lo accelera di 1,5x perché il modello lascia lunghe pause, con le voci al tono normale. Un secondo script imprime i sottotitoli gialli.
+Lo strumento di rifinitura fa l’ultimo passo per te con un clic. Unisce le clip, taglia la dissolvenza al nero alla fine di ognuna, porta il video alla risoluzione di una vecchia console e di nuovo su perché i bordi diventino seghettati, e lo accelera 1,5x perché il modello lascia pause lunghe, con le voci al loro tono normale. Poi aggiunge i sottotitoli gialli.
 
-```text
-bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4
-bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episodes/<slug>/final.mp4
-```
+1. **Apri lo [strumento di rifinitura](/it/finish).** È nell’area membri, accanto ai download.
+2. **Aggiungi le tue clip.** Chiamale clip1, clip2… così vengono unite nell’ordine giusto.
+3. **Incolla i prompt video.** Lo strumento ne estrae i dialoghi per i sottotitoli.
+4. **Clicca e scarica.** Se un sottotitolo arriva troppo presto o troppo tardi, cambia il tempo e crealo di nuovo.
+
+Tutto avviene nel tuo browser, quindi i tuoi video non vengono mai caricati. Se usi la skill in Claude Code, Claude può fare questo passo anche per te.
 
 <video class="guide-video" src="/demo/episode-2.mp4" poster="/demo/episode-2.jpg" controls playsinline preload="none"></video>
 

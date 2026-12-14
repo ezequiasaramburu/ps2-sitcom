@@ -3,7 +3,7 @@ import '@fontsource/chakra-petch/600.css';
 import '@fontsource/chakra-petch/700.css';
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
-import { LANGS, LANG_NAMES, UI, type Lang } from '../i18n';
+import { LANGS, LANG_NAMES, UI, CONTACT, type Lang } from '../i18n';
 
 interface Props { lang: Lang; title: string; description: string; path?: string; noindex?: boolean }
 const { lang, title, description, path = '', noindex = false } = Astro.props;
@@ -51,7 +51,7 @@ const towers = [38, 62, 45, 80, 55, 95, 70, 50, 85, 42, 66, 58];
   </div>
   <main id="main"><slot /></main>
   <footer class="wrap foot">
-    <span>© 2026 PS2 Sitcom Course</span>
+    <span>© 2026 PS2 Sitcom Course · <a href={`mailto:${CONTACT}`}>{CONTACT}</a></span>
     <span>{t.footer}</span>
   </footer>
   <Analytics />

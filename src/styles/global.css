@@ -187,6 +187,7 @@ a { color: var(--ice); }
 /* Final cutscene with letterbox bars */
 .cutscene { margin-block: var(--s16); display: grid; justify-items: center; gap: var(--s8); padding: var(--s24) var(--s6); background: linear-gradient(#000 0 14%, transparent 14% 86%, #000 86%); }
 
+.foot a { color: var(--ice); }
 .foot { padding-block: var(--s8); border-top: 1px solid var(--line); color: var(--muted); font-size: .8125rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4); }
 
 /* Members area */
@@ -218,7 +219,7 @@ a { color: var(--ice); }
 .locked { max-width: 34rem; margin: var(--s16) auto; padding: var(--s8); display: grid; gap: var(--s6); }
 .field { display: grid; gap: var(--s2); }
 .field label { font: 600 .8125rem var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ice); }
-.field input { font: inherit; color: var(--text); background: rgb(2 3 10 / .6); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3) var(--s4); }
+.field input, .field textarea, .cues input { font: inherit; color: var(--text); background: rgb(2 3 10 / .6); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3) var(--s4); }
 .divider { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
 @media (min-width: 900px) {
@@ -265,3 +266,17 @@ a { color: var(--ice); }
 .promo-short { display: none; }
 @media (max-width: 640px) { .promo-long { display: none; } .promo-short { display: inline; } .promo { flex-wrap: nowrap; padding-block: var(--s1); } }
 .promo-note { color: var(--yellow); font-weight: 600; font-size: .9375rem; }
+
+/* Finish tool (members area) */
+.finish { max-width: 44rem; }
+.finish form { display: grid; gap: var(--s6); }
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input[type=file] { padding: var(--s3); }
+.finish-result { display: grid; gap: var(--s4); justify-items: start; }
+.finish-result .guide-video { margin: 0; }
+.finish-result h2 { font-size: 1.25rem; margin-top: var(--s6); }
+.cues { width: 100%; border-collapse: collapse; margin: var(--s4) 0; }
+.cues th { text-align: left; font: 600 .75rem var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ice); padding: 0 var(--s2) var(--s2) 0; }
+.cues td { padding: 0 var(--s2) var(--s2) 0; }
+.cues .cue-start, .cues .cue-end { width: 5.5rem; }
+.cues input { width: 100%; padding: var(--s2); }
