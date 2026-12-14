@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { SITE_URL } from 'astro:env/server';
-import { findBuyer, loginToken, sendEmail } from '../../lib/access';
+import { findBuyer, loginToken, sendEmail, canEmail } from '../../lib/access';
 import { UI, isLang } from '../../i18n';
 
 export const prerender = false;
@@ -13,7 +13,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const form = await request.formData();
   const lang = isLang(form.get('lang')) ? (form.get('lang') as keyof typeof UI) : 'en';
   const email = String(form.get('email') ?? '').trim().toLowerCase();
-  if (email.length <= 254 && EMAIL.test(email)) {
+  if (canEmail && email.length <= 254 && EMAIL.test(email)) {
     try {
       const customer = await findBuyer(email);
       if (customer) {

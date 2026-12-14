@@ -11,12 +11,14 @@ test('every language has every UI key, none empty', () => {
   }
 });
 
-test('every guide translation has 8 chapters and the exact English prompts', () => {
+test('every guide has 8 chapters, the 25 ideas and the exact English prompts', () => {
   const blocks = (s: string) => s.match(/```text\n[\s\S]*?```/g);
   const en = readFileSync(new URL('./guide/en.md', import.meta.url), 'utf8');
   for (const l of LANGS) {
     const md = readFileSync(new URL(`./guide/${l}.md`, import.meta.url), 'utf8');
-    assert.equal(md.match(/^## /gm)?.length, 8, `${l} chapters`);
+    assert.equal(md.match(/^## \d\d · /gm)?.length, 8, `${l} chapters`);
+    const bonus = md.split(/^## B[oô]nus · /m)[1] ?? ''; // landing page promises 25 ideas
+    assert.equal(bonus.match(/^\d+\. /gm)?.length, 25, `${l} episode ideas`);
     assert.deepEqual(blocks(md), blocks(en), `${l} prompts differ from en`);
   }
 });

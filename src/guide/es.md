@@ -118,3 +118,33 @@ bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episod
 2. **Usa el chiste como descripción.** Pon la primera frase o el remate y después hazle una pregunta al espectador.
 3. **Publica en todas partes.** El mismo vídeo va a TikTok, Instagram Reels y YouTube Shorts.
 4. **Hazlos en lotes de 5.** El elenco empieza a funcionar cuando la gente lo ha visto 3 o 4 veces.
+
+## Bonus · 25 ideas de episodios
+
+Premisas listas para producir con el mismo elenco. También están en la biblioteca de prompts descargable.
+
+1. Se gastó el alquiler en una silla gamer. "Mm. Lumbar support."
+2. Adoptó un segundo perro sin preguntar. "Mm. The first one was lonely."
+3. Se compró un barco. Viven en Arizona.
+4. Dejó su trabajo para hacerse day trader. Es el primer día.
+5. Pagó 400 $ por un corte de pelo que se ve igual.
+6. Invitó a todo su gimnasio a la boda.
+7. Devolvió el regalo y se quedó con la caja.
+8. Le puso al bebé el nombre de su equipo de fantasy football.
+9. Arregló el fregadero. Ahora hay una fuente.
+10. Compró una nevera inteligente que solo pone música.
+11. Se llevó un cortacésped de vacaciones.
+12. Vendió el coche para comprar llantas.
+13. Reservó el vuelo más barato. Dura cuatro días.
+14. Cambió el sofá por tres sillones de masaje.
+15. Fue a por pan y volvió con una barbacoa.
+16. Organizó la cena de aniversario en una gasolinera.
+17. Pagó un curso sobre cómo comprar cursos.
+18. Empezó un podcast. Con el perro.
+19. Instaló una canasta de baloncesto en el salón.
+20. Invirtió los ahorros en el puesto de limonada de un amigo.
+21. Llevó a la familia de viaje para ver una silla gigante.
+22. Alquiló un caballo para recoger a los niños del colegio.
+23. Compró chándales a juego para toda la familia.
+24. Hizo la entrevista de trabajo desde un jacuzzi.
+25. Se tatuó la contraseña del wifi.

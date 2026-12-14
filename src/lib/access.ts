@@ -9,7 +9,9 @@ const YEAR = 365 * 24 * 3600 * 1000;
 
 export const stripe = new Stripe(STRIPE_SECRET_KEY);
 
-export const isPaidKit = (s: Stripe.Checkout.Session) => s.payment_status === 'paid' && s.metadata?.product === PRODUCT;
+// 'no_payment_required' = a 100% promotion code that you created in Stripe (test orders, giveaways).
+export const isPaidKit = (s: Stripe.Checkout.Session) =>
+  s.status === 'complete' && ['paid', 'no_payment_required'].includes(s.payment_status) && s.metadata?.product === PRODUCT;
 
 // shortcut: access is a signed cookie, so a refund does not revoke it until it expires (1 year). Upgrade: check Stripe for refunds on restore, or keep a revocation list.
 export function grantAccess(cookies: AstroCookies, customerId: string) {
@@ -33,6 +35,8 @@ export async function findBuyer(email: string): Promise<string | null> {
   }
   return null;
 }
+
+export const canEmail = Boolean(RESEND_API_KEY && EMAIL_FROM);
 
 export async function sendEmail(to: string, subject: string, text: string) {
   const res = await fetch('https://api.resend.com/emails', {

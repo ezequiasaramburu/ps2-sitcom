@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import BuyButton from '../../components/BuyButton.astro';
 import { UI, isLang } from '../../i18n';
-import { hasAccess } from '../../lib/access';
+import { hasAccess, canEmail } from '../../lib/access';
 
 // Rendered on the server for every request: the tutorial only leaves the server when the access cookie is valid.
 export const prerender = false;
@@ -54,7 +54,9 @@ const chapters = unlocked ? guide.getHeadings().filter((h) => h.depth === 2) : [
         <BuyButton lang={lang} class="btn btn-primary btn-lg btn-block" />
         <hr class="divider" />
         <h2 style="font-size: 1.25rem">{t.g_restore_title}</h2>
-        {q.has('sent') ? (
+        {!canEmail ? (
+          <p class="muted">{t.g_restore_manual}</p>
+        ) : q.has('sent') ? (
           <p role="status">{t.g_sent}</p>
         ) : (
           <form method="post" action="/api/restore" style="display: grid; gap: var(--s4)">

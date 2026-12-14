@@ -118,3 +118,33 @@ bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episod
 2. **Usa la battuta come didascalia.** Metti la prima battuta o il finale, poi fai una domanda a chi guarda.
 3. **Pubblica ovunque.** Lo stesso video va su TikTok, Instagram Reels e YouTube Shorts.
 4. **Falli in serie da 5.** Il cast comincia a rendere dopo che la gente l’ha visto 3 o 4 volte.
+
+## Bonus · 25 idee per episodi
+
+Premesse pronte da realizzare con lo stesso cast. Le trovi anche nella libreria di prompt da scaricare.
+
+1. Ha speso l’affitto in una sedia da gaming. "Mm. Lumbar support."
+2. Ha adottato un secondo cane senza chiedere. "Mm. The first one was lonely."
+3. Ha comprato una barca. Vivono in Arizona.
+4. Ha lasciato il lavoro per fare il day trader. È il primo giorno.
+5. Ha pagato 400 $ per un taglio di capelli identico a prima.
+6. Ha invitato tutta la palestra al matrimonio.
+7. Ha restituito il regalo e ha tenuto la scatola.
+8. Ha chiamato il bambino come la sua squadra di fantacalcio.
+9. Ha riparato il lavandino. Ora c’è una fontana.
+10. Ha comprato un frigo smart che fa solo musica.
+11. Ha portato un tosaerba in vacanza.
+12. Ha venduto l’auto per comprare i cerchi.
+13. Ha prenotato il volo più economico. Dura quattro giorni.
+14. Ha sostituito il divano con tre poltrone massaggianti.
+15. È uscito a comprare il pane ed è tornato con un barbecue.
+16. Ha organizzato la cena di anniversario in un distributore di benzina.
+17. Ha pagato un corso su come comprare corsi.
+18. Ha aperto un podcast. Con il cane.
+19. Ha montato un canestro in salotto.
+20. Ha investito i risparmi nel chiosco di limonata di un amico.
+21. Ha portato la famiglia in viaggio per vedere una sedia gigante.
+22. Ha noleggiato un cavallo per prendere i figli a scuola.
+23. Ha comprato tute coordinate per tutta la famiglia.
+24. Ha fatto il colloquio di lavoro da una vasca idromassaggio.
+25. Si è tatuato la password del Wi-Fi.

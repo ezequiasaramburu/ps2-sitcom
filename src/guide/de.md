@@ -118,3 +118,33 @@ bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episod
 2. **Den Witz als Caption nutzen.** Nimm den ersten Satz oder die Pointe und stell dann dem Zuschauer eine Frage.
 3. **Überall posten.** Dasselbe Video kommt auf TikTok, Instagram Reels und YouTube Shorts.
 4. **In Batches von 5 produzieren.** Die Besetzung zahlt sich erst aus, wenn die Leute sie 3 oder 4 Mal gesehen haben.
+
+## Bonus · 25 Ideen für Folgen
+
+Fertige Prämissen für dieselbe Besetzung. Du findest sie auch in der Prompt-Bibliothek zum Download.
+
+1. Er hat die Miete für einen Gaming-Stuhl ausgegeben. "Mm. Lumbar support."
+2. Er hat ohne zu fragen einen zweiten Hund adoptiert. "Mm. The first one was lonely."
+3. Er hat ein Boot gekauft. Sie wohnen in Arizona.
+4. Er hat gekündigt, um Daytrader zu werden. Es ist Tag eins.
+5. Er hat 400 $ für einen Haarschnitt bezahlt, der genauso aussieht.
+6. Er hat sein ganzes Fitnessstudio zur Hochzeit eingeladen.
+7. Er hat das Geschenk zurückgegeben und den Karton behalten.
+8. Er hat das Baby nach seinem Fantasy-Football-Team benannt.
+9. Er hat das Waschbecken repariert. Jetzt gibt es einen Springbrunnen.
+10. Er hat einen smarten Kühlschrank gekauft, der nur Musik spielt.
+11. Er hat einen Rasenmäher in den Urlaub mitgenommen.
+12. Er hat das Auto verkauft, um Felgen zu kaufen.
+13. Er hat den billigsten Flug gebucht. Er dauert vier Tage.
+14. Er hat das Sofa durch drei Massagesessel ersetzt.
+15. Er ist Brot holen gegangen und mit einem Grill zurückgekommen.
+16. Er hat das Jubiläumsdinner an einer Tankstelle geplant.
+17. Er hat für einen Kurs bezahlt, wie man Kurse kauft.
+18. Er hat einen Podcast gestartet. Mit dem Hund.
+19. Er hat einen Basketballkorb im Wohnzimmer montiert.
+20. Er hat das Ersparte in den Limonadenstand eines Freundes investiert.
+21. Er hat mit der Familie einen Roadtrip zu einem riesigen Stuhl gemacht.
+22. Er hat ein Pferd gemietet, um die Kinder von der Schule abzuholen.
+23. Er hat passende Trainingsanzüge für die ganze Familie gekauft.
+24. Er hat das Vorstellungsgespräch aus einem Whirlpool geführt.
+25. Er hat sich das WLAN-Passwort tätowieren lassen.

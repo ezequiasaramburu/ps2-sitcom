@@ -118,3 +118,33 @@ bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episod
 2. **Use a piada como legenda do post.** Coloque a primeira fala ou o desfecho e depois faça uma pergunta ao público.
 3. **Publique em todo lugar.** O mesmo vídeo vai para TikTok, Instagram Reels e YouTube Shorts.
 4. **Faça em lotes de 5.** O elenco só começa a dar retorno depois que as pessoas o veem 3 ou 4 vezes.
+
+## Bônus · 25 ideias de episódios
+
+Premissas prontas para produzir com o mesmo elenco. Elas também estão na biblioteca de prompts para baixar.
+
+1. Ele gastou o aluguel numa cadeira gamer. "Mm. Lumbar support."
+2. Ele adotou um segundo cachorro sem perguntar. "Mm. The first one was lonely."
+3. Ele comprou um barco. Eles moram no Arizona.
+4. Ele largou o emprego para virar day trader. É o primeiro dia.
+5. Ele pagou US$ 400 num corte de cabelo que ficou igual.
+6. Ele convidou a academia inteira para o casamento.
+7. Ele devolveu o presente e ficou com a caixa.
+8. Ele deu ao bebê o nome do time de fantasy football dele.
+9. Ele consertou a pia. Agora tem uma fonte.
+10. Ele comprou uma geladeira inteligente que só toca música.
+11. Ele levou um cortador de grama para as férias.
+12. Ele vendeu o carro para comprar rodas.
+13. Ele reservou o voo mais barato. A viagem leva quatro dias.
+14. Ele trocou o sofá por três poltronas de massagem.
+15. Ele foi comprar pão e voltou com uma churrasqueira.
+16. Ele planejou o jantar de aniversário de casamento num posto de gasolina.
+17. Ele pagou um curso sobre como comprar cursos.
+18. Ele começou um podcast. Com o cachorro.
+19. Ele instalou uma cesta de basquete na sala.
+20. Ele investiu as economias na barraca de limonada de um amigo.
+21. Ele levou a família numa viagem para ver uma cadeira gigante.
+22. Ele alugou um cavalo para buscar as crianças na escola.
+23. Ele comprou agasalhos combinando para a família toda.
+24. Ele fez a entrevista de emprego de dentro de uma banheira de hidromassagem.
+25. Ele tatuou a senha do Wi-Fi.

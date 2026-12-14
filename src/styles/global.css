@@ -118,7 +118,8 @@ a { color: var(--ice); }
 .btn-ghost:hover { background: rgb(63 123 255 / .25); }
 .btn-sm { font-size: .8125rem; padding: var(--s2) var(--s4); }
 .btn-lg { font-size: 1.125rem; padding: 1.15rem var(--s8); }
-.btn-block { width: 100%; }
+.btn-block { width: 100%; white-space: normal; text-align: center; line-height: 1.2; }
+.price-box .buy { display: block; }
 .buy { display: inline; margin: 0; }
 .press { font: 600 .8125rem var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--ice); animation: blink 1.4s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
@@ -230,6 +231,9 @@ a { color: var(--ice); }
   .logo span:last-child { font-size: .875rem; letter-spacing: .08em; }
   .top-actions .btn { display: none; } /* the hero CTA is right below */
   .cutscene { padding-block: var(--s16); }
+  .memcard { padding: var(--s4); }
+  .price-box { padding: var(--s6) var(--s4); }
+  .btn-lg { padding-inline: var(--s6); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

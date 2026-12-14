@@ -118,3 +118,33 @@ bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episod
 2. **Mettez la blague en légende.** Reprenez la première réplique ou la chute, puis posez une question au spectateur.
 3. **Publiez partout.** La même vidéo va sur TikTok, Instagram Reels et YouTube Shorts.
 4. **Faites-les par séries de 5.** Le casting ne commence à payer qu’après que le public l’a vu 3 ou 4 fois.
+
+## Bonus · 25 idées d’épisodes
+
+Des pitchs prêts à produire avec le même casting. Ils sont aussi dans la bibliothèque de prompts à télécharger.
+
+1. Il a dépensé le loyer dans une chaise gaming. "Mm. Lumbar support."
+2. Il a adopté un deuxième chien sans demander. "Mm. The first one was lonely."
+3. Il a acheté un bateau. Ils vivent en Arizona.
+4. Il a quitté son travail pour devenir day trader. C’est le premier jour.
+5. Il a payé 400 $ pour une coupe de cheveux identique.
+6. Il a invité toute sa salle de sport au mariage.
+7. Il a rendu le cadeau et gardé la boîte.
+8. Il a donné au bébé le nom de son équipe de fantasy football.
+9. Il a réparé l’évier. Il y a maintenant une fontaine.
+10. Il a acheté un frigo connecté qui ne fait que de la musique.
+11. Il a emporté une tondeuse en vacances.
+12. Il a vendu la voiture pour acheter des jantes.
+13. Il a réservé le vol le moins cher. Il dure quatre jours.
+14. Il a remplacé le canapé par trois fauteuils de massage.
+15. Il est allé chercher du pain et est revenu avec un barbecue.
+16. Il a organisé le dîner d’anniversaire dans une station-service.
+17. Il a payé une formation sur comment acheter des formations.
+18. Il a lancé un podcast. Avec le chien.
+19. Il a installé un panier de basket dans le salon.
+20. Il a investi les économies dans le stand de limonade d’un ami.
+21. Il a emmené la famille en road trip pour voir une chaise géante.
+22. Il a loué un cheval pour aller chercher les enfants à l’école.
+23. Il a acheté des survêtements assortis pour toute la famille.
+24. Il a passé l’entretien d’embauche depuis un jacuzzi.
+25. Il s’est fait tatouer le mot de passe du Wi-Fi.

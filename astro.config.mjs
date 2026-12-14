@@ -12,8 +12,8 @@ export default defineConfig({
       STRIPE_SECRET_KEY: envField.string({ context: 'server', access: 'secret' }),
       STRIPE_PRICE_ID: envField.string({ context: 'server', access: 'secret' }),
       ACCESS_SECRET: envField.string({ context: 'server', access: 'secret', min: 32 }),
-      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret' }),
-      EMAIL_FROM: envField.string({ context: 'server', access: 'secret' }),
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }), // without it, the email restore form is hidden
+      EMAIL_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
 });

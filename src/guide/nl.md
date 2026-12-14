@@ -118,3 +118,33 @@ bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episod
 2. **Gebruik de grap als bijschrift.** Neem de eerste zin of de clou en stel de kijker daarna een vraag.
 3. **Plaats het overal.** Dezelfde video gaat op TikTok, Instagram Reels en YouTube Shorts.
 4. **Maak ze in batches van 5.** De cast begint pas te werken als mensen ze 3 of 4 keer hebben gezien.
+
+## Bonus · 25 ideeën voor afleveringen
+
+Kant-en-klare premissen voor dezelfde cast. Ze staan ook in de promptbibliotheek die je kunt downloaden.
+
+1. Hij gaf de huur uit aan een gamestoel. "Mm. Lumbar support."
+2. Hij adopteerde zonder te vragen een tweede hond. "Mm. The first one was lonely."
+3. Hij kocht een boot. Ze wonen in Arizona.
+4. Hij nam ontslag om daytrader te worden. Het is dag één.
+5. Hij betaalde $400 voor een knipbeurt die er hetzelfde uitziet.
+6. Hij nodigde zijn hele sportschool uit voor de bruiloft.
+7. Hij bracht het cadeau terug en hield de doos.
+8. Hij noemde de baby naar zijn fantasy-footballteam.
+9. Hij repareerde de gootsteen. Nu is er een fontein.
+10. Hij kocht een slimme koelkast die alleen muziek speelt.
+11. Hij nam een grasmaaier mee op vakantie.
+12. Hij verkocht de auto om velgen te kopen.
+13. Hij boekte de goedkoopste vlucht. Die duurt vier dagen.
+14. Hij verving de bank door drie massagestoelen.
+15. Hij ging brood halen en kwam terug met een barbecue.
+16. Hij plande het jubileumdiner bij een tankstation.
+17. Hij betaalde voor een cursus over het kopen van cursussen.
+18. Hij begon een podcast. Met de hond.
+19. Hij hing een basketbalring op in de woonkamer.
+20. Hij investeerde het spaargeld in de limonadekraam van een vriend.
+21. Hij nam de familie mee op roadtrip naar een gigantische stoel.
+22. Hij huurde een paard om de kinderen van school te halen.
+23. Hij kocht bijpassende trainingspakken voor het hele gezin.
+24. Hij deed het sollicitatiegesprek vanuit een bubbelbad.
+25. Hij liet het wifi-wachtwoord tatoeëren.
