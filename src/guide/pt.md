@@ -21,7 +21,7 @@ Depois diga ao Claude algo como *"make a PS2 sitcom episode where he buys a boat
 
 ## 03 · Crie seu elenco uma única vez
 
-Três papéis, sempre os mesmos:
+Seus papéis, sempre os mesmos. Os episódios de demonstração usam estes:
 
 - **O homem do "Mm."** começa toda fala com "Mm." e apoia toda ideia ruim.
 - **O parceiro** diz ou compra algo absurdo.

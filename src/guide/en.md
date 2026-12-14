@@ -21,7 +21,7 @@ Then tell Claude something like *"make a PS2 sitcom episode where he buys a boat
 
 ## 03 · Make your cast once
 
-Three roles, always the same:
+Your roles, always the same. The demo episodes use these:
 
 - **The "Mm." man** starts every line with "Mm." and backs every bad idea.
 - **The bro** says or buys something absurd.

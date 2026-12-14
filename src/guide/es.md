@@ -21,7 +21,7 @@ Después dile a Claude algo como *"make a PS2 sitcom episode where he buys a boa
 
 ## 03 · Crea tu elenco una sola vez
 
-Tres papeles, siempre los mismos:
+Tus papeles, siempre los mismos. Los episodios de muestra usan estos:
 
 - **El hombre del "Mm."** empieza cada frase con "Mm." y apoya cada mala idea.
 - **El colega** dice o compra algo absurdo.

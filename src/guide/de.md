@@ -21,7 +21,7 @@ Sag Claude dann etwas wie *"make a PS2 sitcom episode where he buys a boat and t
 
 ## 03 · Die Besetzung einmal erstellen
 
-Drei Rollen, immer dieselben:
+Deine Rollen, immer dieselben. Die Demo-Folgen nutzen diese:
 
 - **Der "Mm."-Mann** beginnt jeden Satz mit "Mm." und unterstützt jede schlechte Idee.
 - **Der Bro** sagt oder kauft etwas Absurdes.

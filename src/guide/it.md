@@ -21,7 +21,7 @@ Poi di’ a Claude qualcosa come *"make a PS2 sitcom episode where he buys a boa
 
 ## 03 · Crea il cast una volta sola
 
-Tre ruoli, sempre gli stessi:
+I tuoi ruoli, sempre gli stessi. Gli episodi demo usano questi:
 
 - **L’uomo del "Mm."** inizia ogni battuta con "Mm." e appoggia ogni cattiva idea.
 - **Il bro** dice o compra qualcosa di assurdo.

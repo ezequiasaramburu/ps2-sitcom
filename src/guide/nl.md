@@ -21,7 +21,7 @@ Zeg dan tegen Claude iets als *"make a PS2 sitcom episode where he buys a boat a
 
 ## 03 · Maak je cast één keer
 
-Drie rollen, altijd dezelfde:
+Jouw rollen, altijd dezelfde. De demo-afleveringen gebruiken deze:
 
 - **De "Mm."-man** begint elke zin met "Mm." en steunt elk slecht idee.
 - **De bro** zegt of koopt iets absurds.

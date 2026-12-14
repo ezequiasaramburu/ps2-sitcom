@@ -21,7 +21,7 @@ Dites ensuite à Claude quelque chose comme *"make a PS2 sitcom episode where he
 
 ## 03 · Créer votre casting une seule fois
 
-Trois rôles, toujours les mêmes :
+Vos rôles, toujours les mêmes. Les épisodes de démo utilisent ceux-ci :
 
 - **L’homme du "Mm."** commence chaque réplique par "Mm." et soutient chaque mauvaise idée.
 - **Le pote** dit ou achète quelque chose d’absurde.
