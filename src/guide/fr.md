@@ -1,5 +1,5 @@
 ---
-title: "Le kit de sitcoms IA style PS2"
+title: "Le cours de sitcoms IA style PS2"
 intro: "Tout ce qu’il faut pour créer des sitcoms IA style PS2, le format sans visage avec un casting low-poly récurrent, un humour pince-sans-rire et des sous-titres jaunes. Le skill Claude, chaque prompt, le casting et les réglages exacts des épisodes ci-dessous."
 ---
 
@@ -103,7 +103,7 @@ Pour être honnête, sortir une vidéo est la partie facile. Trouver votre propr
 
 ## 07 · Donner l’impression d’un vrai jeu
 
-Le kit contient un script qui assemble les deux clips, descend la vidéo à la résolution d’une vieille console puis la remonte pour que les contours deviennent crénelés, et l’accélère de 1,5x car le modèle laisse de longues pauses, avec les voix à leur hauteur normale. Un second script incruste les sous-titres jaunes.
+Le cours contient un script qui assemble les deux clips, descend la vidéo à la résolution d’une vieille console puis la remonte pour que les contours deviennent crénelés, et l’accélère de 1,5x car le modèle laisse de longues pauses, avec les voix à leur hauteur normale. Un second script incruste les sous-titres jaunes.
 
 ```text
 bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4

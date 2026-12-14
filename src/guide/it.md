@@ -1,5 +1,5 @@
 ---
-title: "Il kit per sitcom PS2 con l’IA"
+title: "Il corso per sitcom PS2 con l’IA"
 intro: "Tutto ciò che serve per creare sitcom con l’IA in stile PS2, il formato senza volto con un cast low-poly fisso, battute impassibili e sottotitoli gialli. La skill di Claude, tutti i prompt, il cast e le impostazioni esatte degli episodi qui sotto."
 ---
 
@@ -103,7 +103,7 @@ A dire il vero, far uscire un video è la parte facile. Trovare il tuo stile e m
 
 ## 07 · Fallo sembrare un vero videogioco
 
-Il kit ha uno script che unisce le due clip, abbassa il video alla risoluzione di una vecchia console e lo riporta su così i bordi diventano seghettati, e lo accelera di 1,5x perché il modello lascia lunghe pause, con le voci al tono normale. Un secondo script imprime i sottotitoli gialli.
+Il corso include uno script che unisce le due clip, abbassa il video alla risoluzione di una vecchia console e lo riporta su così i bordi diventano seghettati, e lo accelera di 1,5x perché il modello lascia lunghe pause, con le voci al tono normale. Un secondo script imprime i sottotitoli gialli.
 
 ```text
 bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4

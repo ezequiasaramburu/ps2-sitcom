@@ -1,5 +1,5 @@
 ---
-title: "O kit de sitcoms PS2 com IA"
+title: "O curso de sitcoms PS2 com IA"
 intro: "Tudo o que você precisa para criar sitcoms com IA no estilo PS2, o formato sem rosto com um elenco low-poly fixo, humor seco e legendas amarelas. A skill do Claude, todos os prompts, o elenco e as configurações exatas dos episódios abaixo."
 ---
 
@@ -103,7 +103,7 @@ Sendo sincero, gerar um vídeo é a parte fácil. Encontrar seu próprio estilo 
 
 ## 07 · Faça parecer um jogo de verdade
 
-O kit tem um script que junta os dois clipes, reduz o vídeo para a resolução de um console antigo e aumenta de novo para as bordas ficarem serrilhadas, e acelera 1,5x porque o modelo deixa pausas longas, com as vozes no tom normal. Um segundo script grava as legendas amarelas.
+O curso tem um script que junta os dois clipes, reduz o vídeo para a resolução de um console antigo e aumenta de novo para as bordas ficarem serrilhadas, e acelera 1,5x porque o modelo deixa pausas longas, com as vozes no tom normal. Um segundo script grava as legendas amarelas.
 
 ```text
 bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4

@@ -20,7 +20,7 @@ const guide = guides[`../../guide/${lang}.md`];
 const Content = guide.Content;
 const chapters = unlocked ? guide.getHeadings().filter((h) => h.depth === 2) : [];
 ---
-<Base lang={lang} title={`${t.g_title} · PS2 Sitcom Kit`} description={t.meta_desc} path="guide" noindex>
+<Base lang={lang} title={`${t.g_title} · PS2 Sitcom Course`} description={t.meta_desc} path="guide" noindex>
   <a slot="actions" class="btn btn-ghost btn-sm" href={`/${lang}/`}>← {t.g_back}</a>
 
   {unlocked ? (

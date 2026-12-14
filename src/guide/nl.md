@@ -1,5 +1,5 @@
 ---
-title: "De PS2 AI-sitcomkit"
+title: "De PS2 AI-sitcomcursus"
 intro: "Alles wat je nodig hebt om AI-sitcoms in PS2-stijl te maken, het format zonder gezicht met een vaste low-poly cast, droge grappen en gele ondertitels. De Claude-skill, elke prompt, de cast en de exacte instellingen achter de afleveringen hieronder."
 ---
 
@@ -103,7 +103,7 @@ Eerlijk gezegd is een video eruit krijgen het makkelijke deel. Je eigen stijl vi
 
 ## 07 · Laat het voelen als een echte game
 
-De kit heeft een script dat de twee clips samenvoegt, de video naar de resolutie van een oude console verlaagt en weer opschaalt zodat de randen hoekig worden, en hem 1,5x versnelt omdat het model lange pauzes laat, met de stemmen op normale toonhoogte. Een tweede script brandt de gele ondertitels in.
+De cursus bevat een script dat de twee clips samenvoegt, de video naar de resolutie van een oude console verlaagt en weer opschaalt zodat de randen hoekig worden, en hem 1,5x versnelt omdat het model lange pauzes laat, met de stemmen op normale toonhoogte. Een tweede script brandt de gele ondertitels in.
 
 ```text
 bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4

@@ -4,7 +4,7 @@ import { ACCESS_SECRET, STRIPE_SECRET_KEY, RESEND_API_KEY, EMAIL_FROM } from 'as
 import { sign, verify } from './token';
 import type { Mail } from './email';
 
-export const PRODUCT = 'ps2-sitcom-kit'; // stored on every Checkout Session as metadata.product
+export const PRODUCT = 'ps2-sitcom-kit'; // metadata.product on every Checkout Session. Never change it: existing buyers are matched by it.
 const COOKIE = 'kit_access';
 const YEAR = 365 * 24 * 3600 * 1000;
 
@@ -28,7 +28,7 @@ export const loginToken = (customerId: string, lang: string, ttl = 30 * MINUTE) 
 
 export const readLoginToken = (token: string | null) => verify(token ?? undefined, 'login', ACCESS_SECRET);
 
-// Returns a Stripe customer id that bought the kit with this email, or null.
+// Returns a Stripe customer id that bought the course with this email, or null.
 export async function findBuyer(email: string): Promise<string | null> {
   const { data: customers } = await stripe.customers.search({ query: `email:"${email}"`, limit: 10 });
   for (const c of customers) {

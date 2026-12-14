@@ -1,9 +1,9 @@
 ---
 import { UI, PRICE, type Lang } from '../i18n';
-interface Props { lang: Lang; label?: 'cta' | 'nav_buy'; class?: string }
-const { lang, label = 'cta', class: cls = 'btn btn-primary btn-lg' } = Astro.props;
+interface Props { lang: Lang; label?: 'cta' | 'nav_buy'; text?: string; class?: string }
+const { lang, label = 'cta', text, class: cls = 'btn btn-primary btn-lg' } = Astro.props;
 ---
 <form class="buy" method="post" action="/api/checkout">
   <input type="hidden" name="lang" value={lang} />
-  <button class={cls} type="submit">{UI[lang][label].replace('{price}', PRICE)}</button>
+  <button class={cls} type="submit">{(text ?? UI[lang][label]).replace('{price}', PRICE)}</button>
 </form>

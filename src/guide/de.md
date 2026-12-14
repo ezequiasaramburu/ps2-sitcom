@@ -1,5 +1,5 @@
 ---
-title: "Das PS2-KI-Sitcom-Kit"
+title: "Der PS2-KI-Sitcom-Kurs"
 intro: "Alles, was du brauchst, um KI-Sitcoms im PS2-Stil zu machen: das Format ohne Gesicht mit fester Low-Poly-Besetzung, trockenen Witzen und gelben Untertiteln. Der Claude-Skill, jeder Prompt, die Besetzung und die exakten Einstellungen hinter den Folgen unten."
 ---
 
@@ -103,7 +103,7 @@ Ehrlich gesagt ist ein Video zu bekommen der leichte Teil. Deinen eigenen Stil z
 
 ## 07 · Es wie ein echtes Spiel wirken lassen
 
-Das Kit hat ein Skript, das die zwei Clips verbindet, das Video auf alte Konsolenauflösung herunter- und wieder hochrechnet, damit die Kanten pixelig werden, und es 1,5x beschleunigt, weil das Modell lange Pausen lässt, mit den Stimmen in normaler Tonhöhe. Ein zweites Skript brennt die gelben Untertitel ein.
+Der Kurs enthält ein Skript, das die zwei Clips verbindet, das Video auf alte Konsolenauflösung herunter- und wieder hochrechnet, damit die Kanten pixelig werden, und es 1,5x beschleunigt, weil das Modell lange Pausen lässt, mit den Stimmen in normaler Tonhöhe. Ein zweites Skript brennt die gelben Untertitel ein.
 
 ```text
 bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4

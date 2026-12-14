@@ -240,3 +240,12 @@ a { color: var(--ice); }
   .atmo::before, .atmo::after, .press { animation: none; }
   .btn, .menu li { transition: none; }
 }
+
+/* Landing v2 sections: reuse existing panels/menus, only layout glue here */
+.hero .checks { margin-top: var(--s6); }
+.how { list-style: none; padding: 0; margin: 0; }
+.how .kicker { margin-bottom: var(--s2); }
+.chapters li { align-items: center; }
+.chapters .slot { grid-row: auto; }
+.cutscene .kicker { margin: 0; }
+@media (min-width: 560px) { .hero h1 { hyphens: manual; } }

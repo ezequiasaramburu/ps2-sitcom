@@ -2,12 +2,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { UI, LANGS, pickLang } from './i18n.ts';
+import { LANDING } from './i18n-landing.ts';
 
-test('every language has every UI key, none empty', () => {
-  const keys = Object.keys(UI.en).sort();
-  for (const l of LANGS) {
-    assert.deepEqual(Object.keys(UI[l]).sort(), keys, l);
-    for (const [k, v] of Object.entries(UI[l])) assert.ok(v.trim(), `${l}.${k} is empty`);
+test('every language has every UI and landing key, none empty', () => {
+  for (const dict of [UI, LANDING]) {
+    const keys = Object.keys(dict.en).sort();
+    for (const l of LANGS) {
+      assert.deepEqual(Object.keys(dict[l]).sort(), keys, l);
+      for (const [k, v] of Object.entries(dict[l])) assert.ok(String(v).trim(), `${l}.${k} is empty`);
+    }
   }
 });
 

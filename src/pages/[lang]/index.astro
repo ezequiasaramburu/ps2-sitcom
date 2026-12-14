@@ -2,21 +2,36 @@
 import Base from '../../layouts/Base.astro';
 import BuyButton from '../../components/BuyButton.astro';
 import { LANGS, UI, PRICE, type Lang } from '../../i18n';
+import { LANDING, type LandingDict } from '../../i18n-landing';
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 
 const lang = Astro.params.lang as Lang;
-const t = UI[lang];
-const items = [1, 2, 3, 4, 5].map((i) => ({ t: t[`item_${i}_t` as keyof typeof t], d: t[`item_${i}_d` as keyof typeof t] }));
-const whys = [1, 2, 3, 4].map((i) => ({ t: t[`why_${i}_t` as keyof typeof t], d: t[`why_${i}_d` as keyof typeof t] }));
-const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq_${i}_q` as keyof typeof t], a: t[`faq_${i}_a` as keyof typeof t] }));
+const u = UI[lang];
+const t = LANDING[lang];
+const k = (key: string) => t[key as keyof LandingDict];
+const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
+
+const heroList = range(5).map((i) => k(`hero_list_${i}`));
+const how = [
+  { who: t.how_you, t: t.how_1_t, d: t.how_1_d },
+  { who: t.how_ai, t: t.how_2_t, d: t.how_2_d },
+  { who: t.how_you, t: t.how_3_t, d: t.how_3_d },
+];
+const chapters = range(8).map((i) => k(`chap_${i}`));
+const items = range(5).map((i) => ({ t: k(`item_${i}_t`), d: k(`item_${i}_d`) }));
+const whys = range(4).map((i) => ({ t: k(`why_${i}_t`), d: k(`why_${i}_d`) }));
+const priceList = range(6).map((i) => k(`price_list_${i}`));
+const before = range(4).map((i) => ({ t: k(`before_${i}_t`), d: k(`before_${i}_d`) }));
+const faqs = range(7).map((i) => ({ q: k(`faq_${i}_q`), a: k(`faq_${i}_a`) }));
 ---
-<Base lang={lang} title={t.meta_title} description={t.meta_desc}>
+<Base lang={lang} title={t.meta_title} description={u.meta_desc}>
   <Fragment slot="actions">
-    <a class="btn btn-ghost btn-sm" href={`/${lang}/guide`}>{t.nav_login}</a>
+    <a class="btn btn-ghost btn-sm" href={`/${lang}/guide`}>{u.nav_login}</a>
     <BuyButton lang={lang} label="nav_buy" class="btn btn-primary btn-sm" />
   </Fragment>
 
+  <!-- 1. Hero: promise + what you get + CTA -->
   <section class="wrap hero">
     <div>
       <p class="kicker">{t.hero_kicker}</p>
@@ -24,9 +39,10 @@ const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq_${i}_q` as keyof typeof t],
       <p class="lead">{t.hero_sub}</p>
       <div class="hero-cta">
         <BuyButton lang={lang} />
-        <span class="press" aria-hidden="true">▶ {t.press_start}</span>
+        <a class="btn btn-ghost" href="#demos">{t.cta_demos}</a>
       </div>
-      <p class="note">{t.hero_note}</p>
+      <ul class="checks">{heroList.map((li) => <li>{li}</li>)}</ul>
+      <p class="press" aria-hidden="true" style="margin-top: var(--s6)">▶ {t.press_start}</p>
     </div>
     <div class="panel corners hero-screen">
       <div class="screen">
@@ -39,7 +55,8 @@ const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq_${i}_q` as keyof typeof t],
     </div>
   </section>
 
-  <section class="wrap section" aria-labelledby="demos-title">
+  <!-- 2. Proof: episodes made with the course -->
+  <section class="wrap section" id="demos" aria-labelledby="demos-title">
     <div class="section-head">
       <p class="kicker">{t.demos_kicker}</p>
       <h2 id="demos-title" class="chrome">{t.demos_title}</h2>
@@ -57,18 +74,50 @@ const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq_${i}_q` as keyof typeof t],
     </div>
   </section>
 
+  <!-- 3. How it works: You / AI / You -->
+  <section class="wrap section" aria-labelledby="how-title">
+    <div class="section-head">
+      <p class="kicker">{t.how_kicker}</p>
+      <h2 id="how-title" class="chrome">{t.how_title}</h2>
+    </div>
+    <ol class="grid-4 how" role="list">
+      {how.map((s, i) => (
+        <li class="panel card">
+          <p class="kicker">{String(i + 1).padStart(2, '0')} · {s.who}</p>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="note" style="margin-top: var(--s6)">{t.how_note}</p>
+  </section>
+
+  <!-- 4. Inside the course: chapter list -->
+  <section class="wrap section" aria-labelledby="chap-title">
+    <div class="section-head">
+      <p class="kicker">{t.chap_kicker}</p>
+      <h2 id="chap-title" class="chrome">{t.chap_title}</h2>
+      <p>{t.chap_sub}</p>
+    </div>
+    <ol class="panel corners menu chapters" role="list">
+      {chapters.map((c, i) => (
+        <li><span class="slot" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{c}</h3></li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- 5. In your download -->
   <section class="wrap section" aria-labelledby="unlock-title">
     <div class="section-head">
       <p class="kicker">{t.unlock_kicker}</p>
       <h2 id="unlock-title" class="chrome">{t.unlock_title}</h2>
     </div>
-    <ul class="panel corners menu">
-      {items.map((it, i) => (
-        <li><span class="slot" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{it.t}</h3><p>{it.d}</p></li>
-      ))}
-    </ul>
+    <div class="grid-4">
+      {items.map((it) => <div class="panel card"><h3>{it.t}</h3><p>{it.d}</p></div>)}
+    </div>
   </section>
 
+  <!-- 6. Why the format works -->
   <section class="wrap section" aria-labelledby="why-title">
     <div class="section-head">
       <p class="kicker">{t.why_kicker}</p>
@@ -79,30 +128,45 @@ const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq_${i}_q` as keyof typeof t],
     </div>
   </section>
 
+  <!-- 7. Pricing: memory card -->
   <section class="wrap section" id="pricing" aria-labelledby="price-title">
     <div class="section-head">
       <p class="kicker">{t.price_kicker}</p>
       <h2 id="price-title" class="chrome">{t.price_title}</h2>
+      <p>{t.price_sub}</p>
     </div>
     <div class="panel corners memcard">
       <div>
         <div class="save-slot">
           <span class="save-icon" aria-hidden="true"></span>
-          <span class="save-meta"><strong>PS2 Sitcom Kit</strong><span>{t.price_save}</span></span>
+          <span class="save-meta"><strong>PS2 Sitcom Course</strong><span>{t.price_save}</span></span>
         </div>
-        <ul class="checks">{items.map((it) => <li>{it.t}</li>)}</ul>
+        <ul class="checks">{priceList.map((li) => <li>{li}</li>)}</ul>
       </div>
       <div class="panel price-box">
         <p class="price">{PRICE}</p>
         <p class="note">{t.price_once}</p>
         <p id="checkout-error" role="alert" hidden>{t.checkout_error}</p>
-        <BuyButton lang={lang} class="btn btn-primary btn-lg btn-block" />
-        <p class="note">{t.hero_note}</p>
+        <BuyButton lang={lang} text={t.price_cta} class="btn btn-primary btn-lg btn-block" />
+        <p class="note">{t.price_trust}</p>
+        <p class="note">{t.price_email}</p>
         <p class="note">{t.price_owner} <a href={`/${lang}/guide`}>{t.price_owner_link}</a></p>
       </div>
     </div>
   </section>
 
+  <!-- 8. Before you buy -->
+  <section class="wrap section" aria-labelledby="before-title">
+    <div class="section-head">
+      <p class="kicker">{t.before_kicker}</p>
+      <h2 id="before-title" class="chrome">{t.before_title}</h2>
+    </div>
+    <div class="grid-4">
+      {before.map((b) => <div class="panel card"><h3>{b.t}</h3><p>{b.d}</p></div>)}
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
   <section class="wrap section" aria-labelledby="faq-title">
     <div class="section-head">
       <p class="kicker">{t.faq_kicker}</p>
@@ -113,7 +177,9 @@ const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq_${i}_q` as keyof typeof t],
     </div>
   </section>
 
+  <!-- 10. Final cutscene -->
   <section class="cutscene">
+    <p class="kicker">{t.final_kicker}</p>
     <p class="subtitle">{t.final_line}</p>
     <BuyButton lang={lang} />
   </section>

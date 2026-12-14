@@ -1,5 +1,5 @@
 ---
-title: "The PS2 AI sitcom kit"
+title: "The PS2 AI sitcom course"
 intro: "Everything you need to make PS2 style AI sitcoms, the faceless format with a recurring low-poly cast, deadpan jokes and yellow subtitles. The Claude skill, every prompt, the cast and the exact settings behind the episodes below."
 ---
 
@@ -103,7 +103,7 @@ To be honest, getting a video out is the easy part. Getting your own style and k
 
 ## 07 · Make it feel like a real game
 
-The kit has one script that joins the two clips, drops the video to old console resolution and back up so the edges get jagged, and speeds it up 1.5x because the model leaves long pauses, with the voices at their normal pitch. A second script burns in the yellow subtitles.
+The course includes one script that joins the two clips, drops the video to old console resolution and back up so the edges get jagged, and speeds it up 1.5x because the model leaves long pauses, with the voices at their normal pitch. A second script burns in the yellow subtitles.
 
 ```text
 bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4

@@ -31,7 +31,7 @@ export function buildEmail(kind: Kind, lang: Lang, link: string, site: string): 
 <tr><td align="center" style="padding:40px 16px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
     <tr><td align="center" style="padding-bottom:28px;">
-      <a href="${esc(site)}/${lang}/"><img src="${esc(site)}/email/logo.png" width="260" alt="Sitcom Kit" style="display:block;width:260px;max-width:100%;height:auto;border:0;"></a>
+      <a href="${esc(site)}/${lang}/"><img src="${esc(site)}/email/logo.png" width="260" alt="Sitcom Course" style="display:block;width:260px;max-width:100%;height:auto;border:0;"></a>
     </td></tr>
     <tr><td bgcolor="#0b1640" style="background:#0b1640;background-image:linear-gradient(180deg,#14296b 0%,#060c28 100%);border:1px solid #33467d;border-radius:4px;padding:36px 32px;">
       <p style="margin:0 0 14px;font:bold 12px/1.3 ${FONT};letter-spacing:3px;text-transform:uppercase;color:#cfe0ff;"><span style="color:#ffe100;">&#9654;</span>&nbsp; ${esc(t.g_title)}</p>
@@ -49,7 +49,7 @@ export function buildEmail(kind: Kind, lang: Lang, link: string, site: string): 
       <p style="margin:0;font:bold 26px/1.2 ${FONT};color:#ffe100;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;">Mm.</p>
     </td></tr>
     <tr><td align="center" style="padding-top:16px;">
-      <p style="margin:0;font:12px/1.6 ${FONT};color:#7083b3;">© 2026 PS2 Sitcom Kit · <a href="${esc(site)}/${lang}/" style="color:#7083b3;">${esc(site.replace(/^https?:\/\//, ''))}</a><br>${esc(t.footer)}</p>
+      <p style="margin:0;font:12px/1.6 ${FONT};color:#7083b3;">© 2026 PS2 Sitcom Course · <a href="${esc(site)}/${lang}/" style="color:#7083b3;">${esc(site.replace(/^https?:\/\//, ''))}</a><br>${esc(t.footer)}</p>
     </td></tr>
   </table>
 </td></tr>
