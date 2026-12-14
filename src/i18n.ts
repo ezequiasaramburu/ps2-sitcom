@@ -90,8 +90,17 @@ const en = {
   g_copy: 'Copy',
   g_copied: 'Copied',
   g_back: 'Back to the site',
-  mail_subject: 'Your PS2 Sitcom Kit login link',
-  mail_body: 'Open this link to log in. It works for 30 minutes:\n\n{link}\n\nIf you did not ask for it, ignore this email.',
+  welcome_subject: 'Your PS2 Sitcom Kit is unlocked',
+  welcome_title: 'Your kit is unlocked.',
+  welcome_text: 'Thanks for your purchase. The guide, the skill and every prompt are waiting for you in the members area.',
+  welcome_button: 'Open the guide',
+  welcome_note: 'This button logs you in on any device for 30 days. After that, open {guide} and enter this email to get a new login link.',
+  login_subject: 'Your PS2 Sitcom Kit login link',
+  login_title: 'Your login link',
+  login_text: 'Click the button to open the members area on this device.',
+  login_button: 'Log in',
+  login_note: 'The link works for 30 minutes. If you did not ask for it, ignore this email.',
+  mail_fallback: 'If the button does not work, copy this link into your browser:',
 };
 export type Dict = typeof en;
 
@@ -175,8 +184,17 @@ const es: Dict = {
   g_copy: 'Copiar',
   g_copied: 'Copiado',
   g_back: 'Volver al sitio',
-  mail_subject: 'Tu enlace de acceso a PS2 Sitcom Kit',
-  mail_body: 'Abre este enlace para entrar. Funciona durante 30 minutos:\n\n{link}\n\nSi no lo pediste, ignora este email.',
+  welcome_subject: 'Tu PS2 Sitcom Kit está desbloqueado',
+  welcome_title: 'Tu kit está desbloqueado.',
+  welcome_text: 'Gracias por tu compra. La guía, la skill y todos los prompts te esperan en el área de miembros.',
+  welcome_button: 'Abrir la guía',
+  welcome_note: 'Este botón te da acceso en cualquier dispositivo durante 30 días. Después, abre {guide} y escribe este email para recibir un nuevo enlace.',
+  login_subject: 'Tu enlace de acceso a PS2 Sitcom Kit',
+  login_title: 'Tu enlace de acceso',
+  login_text: 'Pulsa el botón para abrir el área de miembros en este dispositivo.',
+  login_button: 'Entrar',
+  login_note: 'El enlace funciona durante 30 minutos. Si no lo pediste, ignora este email.',
+  mail_fallback: 'Si el botón no funciona, copia este enlace en tu navegador:',
 };
 
 const it: Dict = {
@@ -259,8 +277,17 @@ const it: Dict = {
   g_copy: 'Copia',
   g_copied: 'Copiato',
   g_back: 'Torna al sito',
-  mail_subject: 'Il tuo link di accesso a PS2 Sitcom Kit',
-  mail_body: 'Apri questo link per accedere. Funziona per 30 minuti:\n\n{link}\n\nSe non l’hai richiesto, ignora questa email.',
+  welcome_subject: 'Il tuo PS2 Sitcom Kit è sbloccato',
+  welcome_title: 'Il tuo kit è sbloccato.',
+  welcome_text: 'Grazie per l’acquisto. La guida, la skill e tutti i prompt ti aspettano nell’area membri.',
+  welcome_button: 'Apri la guida',
+  welcome_note: 'Questo pulsante ti fa accedere da qualsiasi dispositivo per 30 giorni. Dopo, apri {guide} e inserisci questa email per ricevere un nuovo link.',
+  login_subject: 'Il tuo link di accesso a PS2 Sitcom Kit',
+  login_title: 'Il tuo link di accesso',
+  login_text: 'Clicca il pulsante per aprire l’area membri su questo dispositivo.',
+  login_button: 'Accedi',
+  login_note: 'Il link funziona per 30 minuti. Se non l’hai richiesto, ignora questa email.',
+  mail_fallback: 'Se il pulsante non funziona, copia questo link nel browser:',
 };
 
 const nl: Dict = {
@@ -343,8 +370,17 @@ const nl: Dict = {
   g_copy: 'Kopiëren',
   g_copied: 'Gekopieerd',
   g_back: 'Terug naar de site',
-  mail_subject: 'Je inloglink voor PS2 Sitcom Kit',
-  mail_body: 'Open deze link om in te loggen. Hij werkt 30 minuten:\n\n{link}\n\nHeb je hier niet om gevraagd? Negeer dan deze e-mail.',
+  welcome_subject: 'Je PS2 Sitcom Kit is ontgrendeld',
+  welcome_title: 'Je kit is ontgrendeld.',
+  welcome_text: 'Bedankt voor je aankoop. De gids, de skill en alle prompts staan klaar in het ledengedeelte.',
+  welcome_button: 'Open de gids',
+  welcome_note: 'Met deze knop log je 30 dagen in op elk apparaat. Open daarna {guide} en vul dit e-mailadres in voor een nieuwe inloglink.',
+  login_subject: 'Je inloglink voor PS2 Sitcom Kit',
+  login_title: 'Je inloglink',
+  login_text: 'Klik op de knop om het ledengedeelte op dit apparaat te openen.',
+  login_button: 'Inloggen',
+  login_note: 'De link werkt 30 minuten. Heb je hier niet om gevraagd? Negeer dan deze e-mail.',
+  mail_fallback: 'Werkt de knop niet? Kopieer deze link in je browser:',
 };
 
 const de: Dict = {
@@ -427,8 +463,17 @@ const de: Dict = {
   g_copy: 'Kopieren',
   g_copied: 'Kopiert',
   g_back: 'Zurück zur Website',
-  mail_subject: 'Dein Login-Link für das PS2 Sitcom Kit',
-  mail_body: 'Öffne diesen Link, um dich anzumelden. Er gilt 30 Minuten:\n\n{link}\n\nWenn du ihn nicht angefordert hast, ignoriere diese E-Mail.',
+  welcome_subject: 'Dein PS2 Sitcom Kit ist freigeschaltet',
+  welcome_title: 'Dein Kit ist freigeschaltet.',
+  welcome_text: 'Danke für deinen Kauf. Die Anleitung, der Skill und alle Prompts warten im Mitgliederbereich auf dich.',
+  welcome_button: 'Anleitung öffnen',
+  welcome_note: 'Mit diesem Button meldest du dich 30 Tage lang auf jedem Gerät an. Danach öffne {guide} und gib diese E-Mail ein, um einen neuen Login-Link zu bekommen.',
+  login_subject: 'Dein Login-Link für das PS2 Sitcom Kit',
+  login_title: 'Dein Login-Link',
+  login_text: 'Klicke auf den Button, um den Mitgliederbereich auf diesem Gerät zu öffnen.',
+  login_button: 'Anmelden',
+  login_note: 'Der Link gilt 30 Minuten. Wenn du ihn nicht angefordert hast, ignoriere diese E-Mail.',
+  mail_fallback: 'Wenn der Button nicht funktioniert, kopiere diesen Link in deinen Browser:',
 };
 
 const fr: Dict = {
@@ -511,8 +556,17 @@ const fr: Dict = {
   g_copy: 'Copier',
   g_copied: 'Copié',
   g_back: 'Retour au site',
-  mail_subject: 'Votre lien de connexion au PS2 Sitcom Kit',
-  mail_body: 'Ouvrez ce lien pour vous connecter. Il est valable 30 minutes :\n\n{link}\n\nSi vous ne l’avez pas demandé, ignorez cet email.',
+  welcome_subject: 'Votre PS2 Sitcom Kit est débloqué',
+  welcome_title: 'Votre kit est débloqué.',
+  welcome_text: 'Merci pour votre achat. Le guide, le skill et tous les prompts vous attendent dans l’espace membres.',
+  welcome_button: 'Ouvrir le guide',
+  welcome_note: 'Ce bouton vous connecte sur n’importe quel appareil pendant 30 jours. Ensuite, ouvrez {guide} et entrez cet email pour recevoir un nouveau lien.',
+  login_subject: 'Votre lien de connexion au PS2 Sitcom Kit',
+  login_title: 'Votre lien de connexion',
+  login_text: 'Cliquez sur le bouton pour ouvrir l’espace membres sur cet appareil.',
+  login_button: 'Se connecter',
+  login_note: 'Le lien est valable 30 minutes. Si vous ne l’avez pas demandé, ignorez cet email.',
+  mail_fallback: 'Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :',
 };
 
 const pt: Dict = {
@@ -595,8 +649,17 @@ const pt: Dict = {
   g_copy: 'Copiar',
   g_copied: 'Copiado',
   g_back: 'Voltar ao site',
-  mail_subject: 'Seu link de acesso ao PS2 Sitcom Kit',
-  mail_body: 'Abra este link para entrar. Ele funciona por 30 minutos:\n\n{link}\n\nSe você não pediu, ignore este email.',
+  welcome_subject: 'Seu PS2 Sitcom Kit está desbloqueado',
+  welcome_title: 'Seu kit está desbloqueado.',
+  welcome_text: 'Obrigado pela compra. O guia, a skill e todos os prompts estão te esperando na área de membros.',
+  welcome_button: 'Abrir o guia',
+  welcome_note: 'Este botão te dá acesso em qualquer dispositivo por 30 dias. Depois, abra {guide} e digite este email para receber um novo link.',
+  login_subject: 'Seu link de acesso ao PS2 Sitcom Kit',
+  login_title: 'Seu link de acesso',
+  login_text: 'Clique no botão para abrir a área de membros neste dispositivo.',
+  login_button: 'Entrar',
+  login_note: 'O link funciona por 30 minutos. Se você não pediu, ignore este email.',
+  mail_fallback: 'Se o botão não funcionar, copie este link no navegador:',
 };
 
 export const UI: Record<Lang, Dict> = { en, es, it, nl, de, fr, pt };

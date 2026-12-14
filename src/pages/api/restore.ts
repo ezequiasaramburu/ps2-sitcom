@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { SITE_URL } from 'astro:env/server';
 import { findBuyer, loginToken, sendEmail, canEmail } from '../../lib/access';
 import { UI, isLang } from '../../i18n';
+import { buildEmail } from '../../lib/email';
 
 export const prerender = false;
 
@@ -17,9 +18,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     try {
       const customer = await findBuyer(email);
       if (customer) {
-        const t = UI[lang];
         const link = `${SITE_URL}/api/login?t=${encodeURIComponent(loginToken(customer, lang))}`;
-        await sendEmail(email, t.mail_subject, t.mail_body.replace('{link}', link));
+        await sendEmail(email, buildEmail('login', lang, link, SITE_URL));
       }
     } catch (err) {
       console.error('restore failed', err);

@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import type { AstroCookies } from 'astro';
 import { ACCESS_SECRET, STRIPE_SECRET_KEY, RESEND_API_KEY, EMAIL_FROM } from 'astro:env/server';
 import { sign, verify } from './token';
+import type { Mail } from './email';
 
 export const PRODUCT = 'ps2-sitcom-kit'; // stored on every Checkout Session as metadata.product
 const COOKIE = 'kit_access';
@@ -21,8 +22,9 @@ export function grantAccess(cookies: AstroCookies, customerId: string) {
 
 export const hasAccess = (cookies: AstroCookies) => verify(cookies.get(COOKIE)?.value, 'access', ACCESS_SECRET) !== null;
 
-export const loginToken = (customerId: string, lang: string) =>
-  sign({ kind: 'login', sub: customerId, lang, exp: Date.now() + 30 * 60 * 1000 }, ACCESS_SECRET);
+export const MINUTE = 60 * 1000;
+export const loginToken = (customerId: string, lang: string, ttl = 30 * MINUTE) =>
+  sign({ kind: 'login', sub: customerId, lang, exp: Date.now() + ttl }, ACCESS_SECRET);
 
 export const readLoginToken = (token: string | null) => verify(token ?? undefined, 'login', ACCESS_SECRET);
 
@@ -38,11 +40,11 @@ export async function findBuyer(email: string): Promise<string | null> {
 
 export const canEmail = Boolean(RESEND_API_KEY && EMAIL_FROM);
 
-export async function sendEmail(to: string, subject: string, text: string) {
+export async function sendEmail(to: string, { subject, html, text }: Mail) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: EMAIL_FROM, to, subject, text }),
+    body: JSON.stringify({ from: EMAIL_FROM, to, subject, html, text }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
 }
