@@ -3,6 +3,10 @@
 
 export const PRICE = '$29'; // display only: must match the Stripe price (STRIPE_PRICE_ID)
 
+// Holiday promo. The code must exist in Stripe as a promotion code ($10 off, expires Dec 31).
+// The banner hides itself in the visitor's browser after `ends` (local time). Set PROMO = null to remove it.
+export const PROMO: { code: string; price: string; ends: string } | null = { code: 'GIFT10', price: '$19', ends: '2027-01-01T00:00:00' };
+
 export const LANGS = ['en', 'es', 'it', 'nl', 'de', 'fr', 'pt'] as const;
 export type Lang = (typeof LANGS)[number];
 export const LANG_NAMES: Record<Lang, string> = {

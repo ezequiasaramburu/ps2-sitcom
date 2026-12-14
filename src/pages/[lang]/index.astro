@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BuyButton from '../../components/BuyButton.astro';
-import { LANGS, UI, PRICE, type Lang } from '../../i18n';
+import { LANGS, UI, PRICE, PROMO, type Lang } from '../../i18n';
 import { LANDING, type LandingDict } from '../../i18n-landing';
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
@@ -26,6 +26,12 @@ const before = range(4).map((i) => ({ t: k(`before_${i}_t`), d: k(`before_${i}_d
 const faqs = range(7).map((i) => ({ q: k(`faq_${i}_q`), a: k(`faq_${i}_a`) }));
 ---
 <Base lang={lang} title={t.meta_title} description={u.meta_desc}>
+  {PROMO && (
+    <aside slot="banner" class="promo" id="promo" data-ends={PROMO.ends} aria-label="Promo">
+      <span><span class="promo-gift" aria-hidden="true">🎁</span> <span class="promo-long">{t.promo_text.replace('{price}', PROMO.price).replace('{old}', PRICE)}</span><span class="promo-short">{t.promo_short.replace('{price}', PROMO.price)}</span></span>
+      <button type="button" class="promo-code" id="promo-code" data-copied={t.promo_copied} aria-label={`${t.promo_copy}: ${PROMO.code}`}>{PROMO.code}</button>
+    </aside>
+  )}
   <Fragment slot="actions">
     <a class="btn btn-ghost btn-sm" href={`/${lang}/guide`}>{u.nav_login}</a>
     <BuyButton lang={lang} label="nav_buy" class="btn btn-primary btn-sm" />
@@ -146,6 +152,7 @@ const faqs = range(7).map((i) => ({ q: k(`faq_${i}_q`), a: k(`faq_${i}_a`) }));
       <div class="panel price-box">
         <p class="price">{PRICE}</p>
         <p class="note">{t.price_once}</p>
+        {PROMO && <p class="promo-note" data-promo>{t.promo_price_note.replace('{price}', PROMO.price).replace('{code}', PROMO.code)}</p>}
         <p id="checkout-error" role="alert" hidden>{t.checkout_error}</p>
         <BuyButton lang={lang} text={t.price_cta} class="btn btn-primary btn-lg btn-block" />
         <p class="note">{t.price_trust}</p>
@@ -197,6 +204,17 @@ const faqs = range(7).map((i) => ({ q: k(`faq_${i}_q`), a: k(`faq_${i}_a`) }));
   };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) set(true);
   b.addEventListener('click', () => set(!v.paused));
+
+  // Promo banner: hide after the end date (visitor's local time), click the code to copy it.
+  const promo = document.getElementById('promo');
+  if (promo && Date.now() >= new Date(promo.dataset.ends!).getTime()) document.querySelectorAll('#promo, [data-promo]').forEach((el) => el.remove());
+  const code = document.getElementById('promo-code');
+  code?.addEventListener('click', async () => {
+    const text = code.textContent!;
+    await navigator.clipboard.writeText(text);
+    code.textContent = code.dataset.copied!;
+    setTimeout(() => (code.textContent = text), 1500);
+  });
 
   // /api/checkout redirects here with ?checkout=error when Stripe fails.
   if (new URLSearchParams(location.search).get('checkout') === 'error') document.getElementById('checkout-error')!.hidden = false;

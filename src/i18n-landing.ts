@@ -4,6 +4,11 @@ import type { Lang } from './i18n.ts';
 
 const en = {
   meta_title: 'PS2 Sitcom Course — make retro AI sitcoms with a recurring cast',
+  promo_text: 'Holiday gift: get the course for {price} instead of {old} until December 31. Use this code at checkout:',
+  promo_short: '{price} until Dec 31. Code:',
+  promo_price_note: 'Holiday gift: {price} with code {code} until December 31.',
+  promo_copy: 'Copy code',
+  promo_copied: 'Copied',
   hero_kicker: 'Step-by-step course · AI skill · Prompts',
   hero_title: 'Turn your own characters into a PS2-style sitcom.',
   hero_sub: 'No camera, no actors, no 3D software. Learn the exact workflow behind the episodes below, with the AI skill that runs it with you and every prompt ready to copy.',
@@ -114,6 +119,11 @@ export type LandingDict = typeof en;
 
 const es: LandingDict = {
   meta_title: 'PS2 Sitcom Course — crea sitcoms retro con IA y un elenco fijo',
+  promo_text: 'Regalo de fiestas: consigue el curso por {price} en lugar de {old} hasta el 31 de diciembre. Usa este código al pagar:',
+  promo_short: '{price} hasta el 31/12. Código:',
+  promo_price_note: 'Regalo de fiestas: {price} con el código {code} hasta el 31 de diciembre.',
+  promo_copy: 'Copiar código',
+  promo_copied: 'Copiado',
   hero_kicker: 'Curso paso a paso · Skill de IA · Prompts',
   hero_title: 'Convierte tus propios personajes en una sitcom estilo PS2.',
   hero_sub: 'Sin cámara, sin actores, sin software 3D. Aprende el flujo exacto detrás de los episodios de abajo, con la skill de IA que lo ejecuta contigo y todos los prompts listos para copiar.',
@@ -223,6 +233,11 @@ const es: LandingDict = {
 
 const it: LandingDict = {
   meta_title: 'PS2 Sitcom Course — crea sitcom retrò con l’IA e un cast fisso',
+  promo_text: 'Regalo per le feste: il corso a {price} invece di {old} fino al 31 dicembre. Usa questo codice al pagamento:',
+  promo_short: '{price} fino al 31/12. Codice:',
+  promo_price_note: 'Regalo per le feste: {price} con il codice {code} fino al 31 dicembre.',
+  promo_copy: 'Copia codice',
+  promo_copied: 'Copiato',
   hero_kicker: 'Corso passo passo · Skill IA · Prompt',
   hero_title: 'Trasforma i tuoi personaggi in una sitcom in stile PS2.',
   hero_sub: 'Niente telecamera, niente attori, niente software 3D. Impara il flusso esatto dietro gli episodi qui sotto, con la skill IA che lo esegue con te e tutti i prompt pronti da copiare.',
@@ -332,6 +347,11 @@ const it: LandingDict = {
 
 const nl: LandingDict = {
   meta_title: 'PS2 Sitcom Course — maak retro AI-sitcoms met een vaste cast',
+  promo_text: 'Feestdagencadeau: de cursus voor {price} in plaats van {old} tot 31 december. Gebruik deze code bij het afrekenen:',
+  promo_short: '{price} tot 31/12. Code:',
+  promo_price_note: 'Feestdagencadeau: {price} met code {code} tot 31 december.',
+  promo_copy: 'Code kopiëren',
+  promo_copied: 'Gekopieerd',
   hero_kicker: 'Stapsgewijze cursus · AI-skill · Prompts',
   hero_title: 'Maak van je eigen personages een sitcom in PS2-stijl.',
   hero_sub: 'Geen camera, geen acteurs, geen 3D-software. Leer de exacte workflow achter de afleveringen hieronder, met de AI-skill die hem met je uitvoert en elke prompt klaar om te kopiëren.',
@@ -441,6 +461,11 @@ const nl: LandingDict = {
 
 const de: LandingDict = {
   meta_title: 'PS2 Sitcom Course — Retro-KI-Sitcoms mit fester Besetzung',
+  promo_text: 'Weihnachtsgeschenk: der Kurs für {price} statt {old} bis zum 31. Dezember. Nutze diesen Code an der Kasse:',
+  promo_short: '{price} bis 31.12. Code:',
+  promo_price_note: 'Weihnachtsgeschenk: {price} mit dem Code {code} bis zum 31. Dezember.',
+  promo_copy: 'Code kopieren',
+  promo_copied: 'Kopiert',
   hero_kicker: 'Schritt-für-Schritt-Kurs · KI-Skill · Prompts',
   hero_title: 'Mach aus deinen eigenen Figuren eine Sitcom im PS2-Stil.',
   hero_sub: 'Keine Kamera, keine Schauspieler, keine 3D-Software. Lerne den exakten Workflow hinter den Folgen unten, mit dem KI-Skill, der ihn mit dir umsetzt, und allen Prompts zum Kopieren.',
@@ -550,6 +575,11 @@ const de: LandingDict = {
 
 const fr: LandingDict = {
   meta_title: 'PS2 Sitcom Course — créez des sitcoms IA rétro avec un casting récurrent',
+  promo_text: 'Cadeau des fêtes : le cours à {price} au lieu de {old} jusqu’au 31 décembre. Utilisez ce code au paiement :',
+  promo_short: '{price} jusqu’au 31/12. Code :',
+  promo_price_note: 'Cadeau des fêtes : {price} avec le code {code} jusqu’au 31 décembre.',
+  promo_copy: 'Copier le code',
+  promo_copied: 'Copié',
   hero_kicker: 'Cours étape par étape · Skill IA · Prompts',
   hero_title: 'Transformez vos propres personnages en sitcom style PS2.',
   hero_sub: 'Pas de caméra, pas d’acteurs, pas de logiciel 3D. Apprenez le workflow exact derrière les épisodes ci-dessous, avec le skill IA qui le déroule avec vous et tous les prompts prêts à copier.',
@@ -659,6 +689,11 @@ const fr: LandingDict = {
 
 const pt: LandingDict = {
   meta_title: 'PS2 Sitcom Course — crie sitcoms retrô com IA e um elenco fixo',
+  promo_text: 'Presente de fim de ano: o curso por {price} em vez de {old} até 31 de dezembro. Use este código no pagamento:',
+  promo_short: '{price} até 31/12. Código:',
+  promo_price_note: 'Presente de fim de ano: {price} com o código {code} até 31 de dezembro.',
+  promo_copy: 'Copiar código',
+  promo_copied: 'Copiado',
   hero_kicker: 'Curso passo a passo · Skill de IA · Prompts',
   hero_title: 'Transforme seus próprios personagens em uma sitcom estilo PS2.',
   hero_sub: 'Sem câmera, sem atores, sem software 3D. Aprenda o fluxo exato por trás dos episódios abaixo, com a skill de IA que executa tudo com você e todos os prompts prontos para copiar.',
