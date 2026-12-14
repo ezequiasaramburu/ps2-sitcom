@@ -1,0 +1,18 @@
+{
+  "name": "ps2-sitcom",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test src/*.test.ts src/lib/*.test.ts",
+    "login-link": "node --env-file=.env scripts/login-link.ts"
+  },
+  "dependencies": {
+    "@astrojs/vercel": "^12.0.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "astro": "^7.3.8",
+    "stripe": "^23.3.0"
+  }
+}

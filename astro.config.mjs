@@ -1,0 +1,19 @@
+import { defineConfig, envField } from 'astro/config';
+import vercel from '@astrojs/vercel';
+
+export default defineConfig({
+  site: 'https://example.com', // set to your real domain (used for canonical/hreflang)
+  output: 'static', // pages are static unless they set `prerender = false`
+  adapter: vercel({ includeFiles: ['./private/cast.jpg', './private/sheet.jpg', './private/set-office.jpg', './private/set-kitchen.jpg', './private/ps2-sitcom-skill.zip', './private/ps2-sitcom-prompt-library.md'] }),
+  markdown: { syntaxHighlight: false },
+  env: {
+    schema: {
+      SITE_URL: envField.string({ context: 'server', access: 'public', url: true }),
+      STRIPE_SECRET_KEY: envField.string({ context: 'server', access: 'secret' }),
+      STRIPE_PRICE_ID: envField.string({ context: 'server', access: 'secret' }),
+      ACCESS_SECRET: envField.string({ context: 'server', access: 'secret', min: 32 }),
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret' }),
+      EMAIL_FROM: envField.string({ context: 'server', access: 'secret' }),
+    },
+  },
+});

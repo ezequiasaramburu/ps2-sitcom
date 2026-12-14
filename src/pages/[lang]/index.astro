@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import BuyButton from '../../components/BuyButton.astro';
+import { LANGS, UI, PRICE, type Lang } from '../../i18n';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const items = [1, 2, 3, 4, 5].map((i) => ({ t: t[`item_${i}_t` as keyof typeof t], d: t[`item_${i}_d` as keyof typeof t] }));
+const whys = [1, 2, 3, 4].map((i) => ({ t: t[`why_${i}_t` as keyof typeof t], d: t[`why_${i}_d` as keyof typeof t] }));
+const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq_${i}_q` as keyof typeof t], a: t[`faq_${i}_a` as keyof typeof t] }));
+---
+<Base lang={lang} title={t.meta_title} description={t.meta_desc}>
+  <Fragment slot="actions">
+    <a class="btn btn-ghost btn-sm" href={`/${lang}/guide`}>{t.nav_login}</a>
+    <BuyButton lang={lang} label="nav_buy" class="btn btn-primary btn-sm" />
+  </Fragment>
+
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">{t.hero_kicker}</p>
+      <h1 class="chrome">{t.hero_title}</h1>
+      <p class="lead">{t.hero_sub}</p>
+      <div class="hero-cta">
+        <BuyButton lang={lang} />
+        <span class="press" aria-hidden="true">▶ {t.press_start}</span>
+      </div>
+      <p class="note">{t.hero_note}</p>
+    </div>
+    <div class="panel corners hero-screen">
+      <div class="screen">
+        <video id="hero-video" src="/demo/episode-1.mp4" poster="/demo/episode-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label={t.demo_1}></video>
+      </div>
+      <div class="screen-bar">
+        <span>{t.demo_1}</span>
+        <button class="icon-btn" id="hero-toggle" type="button" aria-label="Pause" aria-pressed="false">❚❚</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="demos-title">
+    <div class="section-head">
+      <p class="kicker">{t.demos_kicker}</p>
+      <h2 id="demos-title" class="chrome">{t.demos_title}</h2>
+      <p>{t.demos_sub}</p>
+    </div>
+    <div class="episodes">
+      {[1, 2].map((n) => (
+        <figure class="panel corners episode">
+          <div class="screen">
+            <video src={`/demo/episode-${n}.mp4`} poster={`/demo/episode-${n}.jpg`} controls playsinline preload="none"></video>
+          </div>
+          <figcaption>{n === 1 ? t.demo_1 : t.demo_2}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="unlock-title">
+    <div class="section-head">
+      <p class="kicker">{t.unlock_kicker}</p>
+      <h2 id="unlock-title" class="chrome">{t.unlock_title}</h2>
+    </div>
+    <ul class="panel corners menu">
+      {items.map((it, i) => (
+        <li><span class="slot" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{it.t}</h3><p>{it.d}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="why-title">
+    <div class="section-head">
+      <p class="kicker">{t.why_kicker}</p>
+      <h2 id="why-title" class="chrome">{t.why_title}</h2>
+    </div>
+    <div class="grid-4">
+      {whys.map((w) => <div class="panel card"><h3>{w.t}</h3><p>{w.d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap section" id="pricing" aria-labelledby="price-title">
+    <div class="section-head">
+      <p class="kicker">{t.price_kicker}</p>
+      <h2 id="price-title" class="chrome">{t.price_title}</h2>
+    </div>
+    <div class="panel corners memcard">
+      <div>
+        <div class="save-slot">
+          <span class="save-icon" aria-hidden="true"></span>
+          <span class="save-meta"><strong>PS2 Sitcom Kit</strong><span>{t.price_save}</span></span>
+        </div>
+        <ul class="checks">{items.map((it) => <li>{it.t}</li>)}</ul>
+      </div>
+      <div class="panel price-box">
+        <p class="price">{PRICE}</p>
+        <p class="note">{t.price_once}</p>
+        <BuyButton lang={lang} class="btn btn-primary btn-lg btn-block" />
+        <p class="note">{t.hero_note}</p>
+        <p class="note">{t.price_owner} <a href={`/${lang}/guide`}>{t.price_owner_link}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="faq-title">
+    <div class="section-head">
+      <p class="kicker">{t.faq_kicker}</p>
+      <h2 id="faq-title" class="chrome">{t.faq_title}</h2>
+    </div>
+    <div class="faq">
+      {faqs.map((f) => <details class="panel"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="cutscene">
+    <p class="subtitle">{t.final_line}</p>
+    <BuyButton lang={lang} />
+  </section>
+</Base>
+
+<script>
+  // WCAG 2.2.2: autoplaying motion needs a pause control. Also respect reduced motion.
+  const v = document.getElementById('hero-video') as HTMLVideoElement;
+  const b = document.getElementById('hero-toggle') as HTMLButtonElement;
+  const set = (paused: boolean) => {
+    paused ? v.pause() : v.play();
+    b.textContent = paused ? '▶' : '❚❚';
+    b.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+    b.setAttribute('aria-pressed', String(paused));
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) set(true);
+  b.addEventListener('click', () => set(!v.paused));
+</script>

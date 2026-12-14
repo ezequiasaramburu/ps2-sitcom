@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import BuyButton from '../../components/BuyButton.astro';
+import { UI, isLang } from '../../i18n';
+import { hasAccess } from '../../lib/access';
+
+// Rendered on the server for every request: the tutorial only leaves the server when the access cookie is valid.
+export const prerender = false;
+
+const lang = Astro.params.lang;
+if (!isLang(lang)) return new Response(null, { status: 404 });
+const t = UI[lang];
+const q = Astro.url.searchParams;
+const unlocked = hasAccess(Astro.cookies);
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+
+type GuideModule = { Content: any; frontmatter: { title: string; intro: string }; getHeadings: () => { depth: number; slug: string; text: string }[] };
+const guides = import.meta.glob<GuideModule>('../../guide/*.md', { eager: true });
+const guide = guides[`../../guide/${lang}.md`];
+const Content = guide.Content;
+const chapters = unlocked ? guide.getHeadings().filter((h) => h.depth === 2) : [];
+---
+<Base lang={lang} title={`${t.g_title} · PS2 Sitcom Kit`} description={t.meta_desc} path="guide" noindex>
+  <a slot="actions" class="btn btn-ghost btn-sm" href={`/${lang}/`}>← {t.g_back}</a>
+
+  {unlocked ? (
+    <div class="wrap guide-layout">
+      <nav class="panel corners toc" aria-label={t.g_chapters}>
+        <p class="kicker">{t.g_chapters}</p>
+        <ol>{chapters.map((c) => <li><a href={`#${c.slug}`}>{c.text}</a></li>)}</ol>
+      </nav>
+      <article class="prose">
+        <p class="kicker">{t.g_title}</p>
+        <h1 class="chrome">{guide.frontmatter.title}</h1>
+        <p class="muted" style="margin-top: var(--s4)">{guide.frontmatter.intro}</p>
+        {q.has('welcome') && <p class="panel banner" role="status">{t.g_welcome}</p>}
+        <div class="downloads" aria-label={t.g_downloads}>
+          <a class="btn btn-primary btn-sm" href="/api/file/ps2-sitcom-skill.zip" download>↓ {t.g_dl_skill}</a>
+          <a class="btn btn-ghost btn-sm" href="/api/file/ps2-sitcom-prompt-library.md" download>↓ {t.g_dl_prompts}</a>
+        </div>
+        <div style="margin-top: var(--s16)"><Content /></div>
+      </article>
+    </div>
+  ) : (
+    <div class="wrap">
+      <div class="panel corners locked">
+        <div>
+          <p class="kicker">{t.g_title}</p>
+          <h1 class="chrome" style="font-size: clamp(2rem, 5vw, 2.75rem)">{t.g_locked_title}</h1>
+        </div>
+        {q.get('e') === 'link' && <p role="alert">{t.g_bad_link}</p>}
+        {q.get('e') === 'claim' && <p role="alert">{t.g_error}</p>}
+        <p class="muted">{t.g_locked_text}</p>
+        <BuyButton lang={lang} class="btn btn-primary btn-lg btn-block" />
+        <hr class="divider" />
+        <h2 style="font-size: 1.25rem">{t.g_restore_title}</h2>
+        {q.has('sent') ? (
+          <p role="status">{t.g_sent}</p>
+        ) : (
+          <form method="post" action="/api/restore" style="display: grid; gap: var(--s4)">
+            <p class="muted">{t.g_restore_text}</p>
+            <input type="hidden" name="lang" value={lang} />
+            <div class="field">
+              <label for="email">{t.g_email}</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" />
+            </div>
+            <button class="btn btn-ghost" type="submit">{t.g_send}</button>
+          </form>
+        )}
+      </div>
+    </div>
+  )}
+</Base>
+
+<script define:vars={{ copy: t.g_copy, copied: t.g_copied }}>
+  // Copy buttons on every prompt block.
+  document.querySelectorAll('.prose pre').forEach((pre) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-ghost btn-sm copy';
+    b.textContent = copy;
+    b.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? pre.innerText);
+      b.textContent = copied;
+      setTimeout(() => (b.textContent = copy), 1500);
+    });
+    pre.prepend(b);
+  });
+</script>

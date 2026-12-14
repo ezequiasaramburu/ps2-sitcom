@@ -1,0 +1,7 @@
+---
+import { pickLang } from '../i18n';
+export const prerender = false;
+// Send visitors to their browser language. Each language has its own static landing page.
+Astro.response.headers.set('Vary', 'Accept-Language');
+return Astro.redirect(`/${pickLang(Astro.request.headers.get('accept-language'))}/`, 302);
+---

@@ -1,0 +1,120 @@
+---
+title: "Il kit per sitcom PS2 con l’IA"
+intro: "Tutto ciò che serve per creare sitcom con l’IA in stile PS2, il formato senza volto con un cast low-poly fisso, battute impassibili e sottotitoli gialli. La skill di Claude, tutti i prompt, il cast e le impostazioni esatte degli episodi qui sotto."
+---
+
+## 01 · Cos’è questo formato
+
+Sono brevi video comici che sembrano una cutscene di un gioco PlayStation 2 del 2003. Personaggi low-poly con le sfaccettature visibili, texture sfocate, lo stesso cast in ogni video, poche battute brevi e grandi sottotitoli gialli. Niente attori, niente telecamera: ogni fotogramma è fatto con l’IA.
+
+L’account che ha fatto esplodere questo formato è [@3ddamien.off](https://www.instagram.com/3ddamien.off/). Ha oltre 220K follower su Instagram, uno dei suoi video supera i 740K like e vende il suo metodo a 69,99 $.
+
+La battuta è sempre la stessa. Gli uomini si danno ragione sulle loro assurdità come se fossero saggezza, e la donna è l’unica che usa la logica. Dopo pochi episodi il pubblico conosce i personaggi e torna per il successivo.
+
+## 02 · Configura la skill
+
+Decomprimi la skill (scaricala in cima a questa pagina) e metti la cartella `ps2-sitcom` nella cartella delle skill di Claude (`~/.claude/skills` su Mac).
+
+Collega un connettore media IA che abbia **Nano Banana 2** per le immagini e **Seedance 2.5** per i video. Arcads e Higgsfield li hanno entrambi. Per gli script di rifinitura ti servono `ffmpeg` e `faster-whisper` sul computer, e la skill spiega a Claude come installarli.
+
+Poi di’ a Claude qualcosa come *"make a PS2 sitcom episode where he buys a boat and they live in Arizona"* e ti guiderà in ogni passo qui sotto.
+
+## 03 · Crea il cast una volta sola
+
+Tre ruoli, sempre gli stessi:
+
+- **L’uomo del "Mm."** inizia ogni battuta con "Mm." e appoggia ogni cattiva idea.
+- **Il bro** dice o compra qualcosa di assurdo.
+- **La donna con la logica** non crede a quello che sente.
+
+![Il cast](/api/file/cast.jpg)
+
+Crea una scheda di rotazione per personaggio: fronte, profilo, retro e un grande ritratto, su sfondo bianco. Il modello video usa queste schede per mantenere volti e vestiti uguali in ogni inquadratura.
+
+![Una scheda di rotazione del personaggio](/api/file/sheet.jpg)
+
+**Scheda personaggio** · Nano Banana 2 · 4:3 · 2K
+
+```text
+Original character, early-2000s console game cutscene model (PS2 era): low polygon count with visible flat facets, blurry low-resolution textures, slightly stiff game proportions, flat baked lighting. Role: [one line about who they are in the show]. Adult [man / woman], [age range], [build], [skin tone], [hair], [facial hair or makeup], [eye colour]. Wearing [top], [bottom], [shoes], [accessories]. Expression: [expression]. Turnaround sheet on a plain white background: full body from the front, from the side and from the back, plus a large chest-up portrait on the right. Same character and outfit in every view. No text, no labels, no logos.
+```
+
+## 04 · Crea ogni location, vuota
+
+Ogni location è un’immagine vuota, senza persone. I personaggi arrivano dalle loro schede. Metti nella location l’oggetto che serve alla battuta, come la TV gigante e la scatola che blocca la porta, e tieni ogni schermo spento e ogni insegna senza lettere.
+
+![Un monolocale vuoto con una TV gigante](/api/file/set-office.jpg)
+
+![Un’auto vuota su una strada di campagna](/api/file/set-kitchen.jpg)
+
+**Location** · Nano Banana 2 · 16:9 · 2K
+
+```text
+Location from an early-2000s console game cutscene (PS2 era): low polygon count with visible flat facets, blurry low-resolution textures, flat baked lighting. [Kind of place] in [city] at [time of day], [light and sky]. From left to right: [3 to 6 things in the room, including the prop the joke needs]. [Mood] feeling. Empty, no people, no text, no logos.
+```
+
+## 05 · Scrivi l’episodio
+
+Due clip da 15 secondi, circa 30 parole ciascuna. La prima battuta arriva nel primo secondo e ogni battuta ha meno di 8 parole.
+
+1. **Lei fa la domanda ovvia.** Nel primo secondo. "You bought a 98-inch TV?!"
+2. **L’uomo del "Mm." risponde.** Qualcosa di assurdo, del tutto piatto. "Mm. Black Friday."
+3. **Lei insiste, lui rilancia.** "We live in a studio!" "Mm. Now it's a cinema."
+4. **Arriva il bro ed è entusiasta.** Clip 2. "Bro. Is that the 98?"
+5. **I ragazzi sono completamente d’accordo.** "Mm. You can live here." E si abbracciano.
+6. **Lei si copre la faccia.** In silenzio. Stacco sul nero.
+
+Fai la battuta sulla vita quotidiana: spesa, guida, traslochi o soldi. Ci sono altre 25 idee nella libreria di prompt.
+
+## 06 · Genera ogni clip
+
+Seedance 2.5 con immagini di riferimento, 15 secondi, verticale, 720p, audio attivo. Allega prima le schede dei personaggi e per ultima la location, nell’ordine in cui le nomina il prompt. Il modello crea le voci e il lip-sync dal dialogo che scrivi nel prompt. Questo è il prompt esatto della prima clip dell’Episodio 1:
+
+**Video** · Seedance 2.5 · 15s · 9:16 · 720p · audio attivo
+
+```text
+15-second vertical scene, 5 shots with clean cuts. Early-2000s console game cutscene look: low-poly characters, pixelated textures, soft afternoon window light. Match the faces and style of the references exactly.
+
+CHARACTERS
+- LUCIA = @Image1. Same face, hair and outfit as the reference: oversized cream blazer over a black top, cream trousers, gold hoop earrings, high black ponytail. The only one using logic, fed up. Voice: adult female, sharp, American accent, fast when annoyed.
+- DANTE = @Image2. Same face, hair and outfit as the reference: black turtleneck, charcoal trousers, small round silver glasses. Calm and unbothered, starts every line with a slow "Mm." Voice: deep low male voice, American accent, very slow and flat.
+Keep both characters consistent in every shot.
+
+SETTING
+The tiny studio apartment of @Image3 in the afternoon. A gigantic dark TV covers the entire back wall. A huge empty TV box blocks the front door.
+
+SHOTS
+[0-3s] Close-up: Lucia, pointing at the TV, says: "You bought a ninety-eight inch TV?!"
+[3-5s] Close-up: Dante, arms crossed, says: "Mm. Black Friday."
+[5-8s] Two-shot: Lucia says: "We live in a studio!" Dante says: "Mm. Now it's a cinema."
+[8-12s] Close-up: Lucia, pointing at the box in the doorway, says: "It doesn't even fit through the door!"
+[12-15s] Close-up: Dante says: "Mm. The door is the problem." Lucia stares in silence. Cut to black.
+
+AUDIO
+Fridge hum, distant traffic, a clock ticking. Quieter under dialogue. Every line is spoken on screen by the character who says it, with visible lip movement, no voice-over. Accurate lip-sync. All dialogue in English with American accents.
+
+AVOID
+No subtitles or text, nothing on the TV screen, no logos, no music, no extra dialogue.
+```
+
+<video class="guide-video" src="/demo/episode-1.mp4" poster="/demo/episode-1.jpg" controls playsinline preload="none"></video>
+
+A dire il vero, far uscire un video è la parte facile. Trovare il tuo stile e mantenere il cast uguale per 50 episodi è ciò che richiede lavoro, ma quando lo trovi la skill lo ripete per te.
+
+## 07 · Fallo sembrare un vero videogioco
+
+Il kit ha uno script che unisce le due clip, abbassa il video alla risoluzione di una vecchia console e lo riporta su così i bordi diventano seghettati, e lo accelera di 1,5x perché il modello lascia lunghe pause, con le voci al tono normale. Un secondo script imprime i sottotitoli gialli.
+
+```text
+bash finish.sh ./episodes/<slug>/ep clip1.mp4 clip2.mp4
+bash burn_subs.sh ./episodes/<slug>/ep-ps2.mp4 ./episodes/<slug>/ep.srt ./episodes/<slug>/final.mp4
+```
+
+<video class="guide-video" src="/demo/episode-2.mp4" poster="/demo/episode-2.jpg" controls playsinline preload="none"></video>
+
+## 08 · Pubblicalo
+
+1. **Inizia a metà battuta.** Nel primo secondo qualcuno sta già parlando. Non aprire mai su una stanza vuota.
+2. **Usa la battuta come didascalia.** Metti la prima battuta o il finale, poi fai una domanda a chi guarda.
+3. **Pubblica ovunque.** Lo stesso video va su TikTok, Instagram Reels e YouTube Shorts.
+4. **Falli in serie da 5.** Il cast comincia a rendere dopo che la gente l’ha visto 3 o 4 volte.

@@ -1,0 +1,28 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { UI, LANGS, pickLang } from './i18n.ts';
+
+test('every language has every UI key, none empty', () => {
+  const keys = Object.keys(UI.en).sort();
+  for (const l of LANGS) {
+    assert.deepEqual(Object.keys(UI[l]).sort(), keys, l);
+    for (const [k, v] of Object.entries(UI[l])) assert.ok(v.trim(), `${l}.${k} is empty`);
+  }
+});
+
+test('every guide translation has 8 chapters and the exact English prompts', () => {
+  const blocks = (s: string) => s.match(/```text\n[\s\S]*?```/g);
+  const en = readFileSync(new URL('./guide/en.md', import.meta.url), 'utf8');
+  for (const l of LANGS) {
+    const md = readFileSync(new URL(`./guide/${l}.md`, import.meta.url), 'utf8');
+    assert.equal(md.match(/^## /gm)?.length, 8, `${l} chapters`);
+    assert.deepEqual(blocks(md), blocks(en), `${l} prompts differ from en`);
+  }
+});
+
+test('pickLang', () => {
+  assert.equal(pickLang('de-DE,de;q=0.9,en;q=0.8'), 'de');
+  assert.equal(pickLang('ja,pt-BR;q=0.8'), 'pt');
+  assert.equal(pickLang(null), 'en');
+});
